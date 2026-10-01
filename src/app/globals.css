@@ -1569,6 +1569,17 @@ body:has(.insl-root) .site-footer {
   --igm-warn: #e07060;
   --igm-warn-soft: #2e1a18;
 }
+[data-theme="dark"] .lsq-root {
+  --lsq-ink: #e8e2d8;
+  --lsq-ink-mid: #a8a099;
+  --lsq-ink-faint: #7a7470;
+  --lsq-panel: #242018;
+  --lsq-bg-warm: #2a2520;
+  --lsq-rule: #3a3530;
+  --lsq-rule-strong: #5a524a;
+  --lsq-accent: #6fb0d0;
+  --lsq-accent-soft: #1a2a33;
+}
 [data-theme="dark"] .gd-root {
   --gd-ink: #e8e2d8;
   --gd-ink-mid: #a8a099;

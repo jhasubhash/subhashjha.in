@@ -1,0 +1,1745 @@
+<style>
+.lsq-root {
+  --lsq-ink: #1a1815;
+  --lsq-ink-mid: #5a5347;
+  --lsq-ink-faint: #948c7d;
+  --lsq-panel: #ffffff;
+  --lsq-bg-warm: #ede8d8;
+  --lsq-rule: #ddd6c2;
+  --lsq-rule-strong: #b9b09a;
+  --lsq-accent: #2f6f8f;
+  --lsq-accent-soft: #dfeaf0;
+}
+
+.lsq-root .article { max-width: 760px; margin: 0 auto; padding: 0 0 60px; }
+.lsq-root p { margin-bottom: 22px; color: var(--lsq-ink); line-height: 1.75; }
+.lsq-root strong { font-weight: 600; color: var(--lsq-ink); }
+.lsq-root em { font-style: italic; color: var(--lsq-ink-mid); }
+.lsq-root ul, .lsq-root ol { margin: 0 0 22px; padding-left: 24px; color: var(--lsq-ink); line-height: 1.7; }
+.lsq-root li { margin-bottom: 10px; }
+
+.lsq-root code.inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.84em;
+  background: var(--lsq-bg-warm);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--lsq-accent);
+  border: 1px solid var(--lsq-rule);
+  overflow-wrap: anywhere;
+}
+
+.lsq-root .lead {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--lsq-ink);
+  margin-bottom: 30px;
+}
+
+.lsq-root h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 62px 0 22px;
+  color: var(--lsq-ink);
+  padding-top: 26px;
+  border-top: 1px solid var(--lsq-rule);
+}
+.lsq-root h2 .num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--lsq-accent);
+  font-weight: 500;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.lsq-root h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lsq-ink);
+  margin: 36px 0 14px;
+}
+
+.lsq-root pre.codeblock {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  background: var(--lsq-bg-warm);
+  border: 1px solid var(--lsq-rule);
+  border-left: 3px solid var(--lsq-accent);
+  border-radius: 0 6px 6px 0;
+  padding: 16px 20px;
+  margin: 26px 0;
+  overflow-x: auto;
+  color: var(--lsq-ink);
+  white-space: pre;
+  tab-size: 2;
+}
+.lsq-root pre.codeblock .c { color: var(--lsq-ink-faint); }
+
+/* Diagram wrapper (figures supply their own scoped SVG rules) */
+.lsq-root .diagram {
+  margin: 38px 0;
+  padding: 24px 20px;
+  background: var(--lsq-panel);
+  border: 1px solid var(--lsq-rule);
+  border-radius: 12px;
+}
+.lsq-root .diagram svg { display: block; width: 100%; height: auto; }
+.lsq-root .diagram-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--lsq-accent); margin-bottom: 16px; font-weight: 500;
+}
+.lsq-root .diagram-caption {
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-style: italic;
+  color: var(--lsq-ink-faint); margin-top: 16px; text-align: center; line-height: 1.55;
+}
+
+.lsq-root .callout {
+  margin: 32px 0; padding: 22px 26px;
+  background: var(--lsq-accent-soft);
+  border-left: 4px solid var(--lsq-accent);
+  border-radius: 0 10px 10px 0;
+}
+.lsq-root .callout ul { margin: 0; }
+.lsq-root .callout li { font-size: 15.5px; line-height: 1.65; }
+.lsq-root .callout li:last-child { margin-bottom: 0; }
+.lsq-root .callout .label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--lsq-accent); margin-bottom: 10px; font-weight: 500; display: block;
+}
+
+.lsq-root table.itable { margin: 26px 0 30px; width: 100%; border-collapse: collapse; font-size: 14px; background: var(--lsq-panel); border: 1px solid var(--lsq-rule); border-radius: 8px; overflow: hidden; }
+.lsq-root table.itable th { text-align: left; padding: 12px 14px; background: var(--lsq-bg-warm); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lsq-ink-mid); font-weight: 500; border-bottom: 1px solid var(--lsq-rule); }
+.lsq-root table.itable td { padding: 12px 14px; border-bottom: 1px solid var(--lsq-rule); vertical-align: top; color: var(--lsq-ink-mid); line-height: 1.55; }
+.lsq-root table.itable td:first-child { font-weight: 500; color: var(--lsq-ink); }
+.lsq-root table.itable tr:last-child td { border-bottom: none; }
+
+.lsq-root .closing { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--lsq-rule); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; color: var(--lsq-ink-mid); text-align: center; line-height: 1.5; }
+.lsq-root a { color: var(--lsq-accent); text-decoration: none; }
+.lsq-root a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .lsq-root h2 { font-size: 25px; }
+  .lsq-root .lead { font-size: 19px; }
+  .lsq-root .diagram { padding: 16px 10px; }
+  .lsq-root table.itable { font-size: 12.5px; }
+  .lsq-root table.itable th, .lsq-root table.itable td { padding: 9px 10px; }
+  .lsq-root pre.codeblock { font-size: 11.5px; }
+}
+</style>
+
+<div class="lsq-root">
+<article class="article">
+
+<p class="lead">Most of the questions I ask about our services during a normal day are not hard. They are just scattered. What is this service's id? Which repo holds that one's code? What is the namespace for this thing in the Tokyo prod cluster? Is it sync or async? Each answer is sitting in some deploy repo, some <code class="inline">values.yaml</code>, some runbook, and I spend more time finding it than using it.</p>
+
+<p>The service skills I have been building with coding agents (starting with <a href="/blog/get-service-endpoint-skill">the endpoint-finding skill</a>) already know where all of this lives. So I tried one more thing: a small local model I can just ask, in plain English, with typos, and get the exact value back.</p>
+
+<p>I built it with AI coding agents. I set the goal and made the calls along the way; the agents mapped the repos, wrote the extractors and the answer engine, generated the training data, ran the fine-tunes, and drafted the first version of this write-up and its diagrams. All service names, ids and hosts below are made up; the shapes, numbers and model results are real.</p>
+
+<pre class="codeblock">❯ service id for spot-fx service?
+ml:spot-fix  [service_id]
+Service id: svc-3b7e1d90a4c2458f9e6b2d70c18f5a44
+  version id: ver-8c21f0e4b97d4a03a5e6c1d2f3087b19
+  engine ref: eng-5d0a9e71c3b84f26b8a1e4c7d9026f3e
+  engine definition id: engdef-a47c2e19f06b4d58931e7b2c8d5f0a64
+  <span class="c">↳ identity/service_id 87% | env any 94% | service ml:spot-fix 94%</span></pre>
+
+<div class="callout">
+  <span class="label">TL;DR</span>
+  <ul>
+    <li><strong>Every value comes from a repo file.</strong> A small classifier (Laya) decides <em>what</em> you are asking; a fact index built from the service repos supplies the <em>answer</em>.</li>
+    <li><strong>About 200 services</strong> on two internal platforms, <strong>about 600 deployments</strong> and <strong>56 question types</strong>, from ids and repos to namespaces, logs, alerts and "how do I add an env".</li>
+    <li><strong>Fine-tuning took full-question accuracy from 10% to 95%</strong> on 80 realistic test questions, and from 15% to 90% on held-out generated ones.</li>
+    <li>It reuses the repo cache the skills already maintain (<code class="inline">~/.cache/service-endpoint</code>) and re-clones a service's repos on demand when they are older than 24 hours.</li>
+    <li>Answers take about <strong>0.3 s on a MacBook</strong> and about <strong>41 ms on an A100</strong>.</li>
+  </ul>
+</div>
+
+<h2><span class="num">01</span>Why not just ask an LLM?</h2>
+
+<p>The things I ask about services are <strong>exact strings</strong>: a service id, a sixty-character hashed Kubernetes namespace, a log sourcetype, a gateway URL. A generative model that is right 95% of the time is wrong in exactly the way that hurts: it produces a <em>plausible</em> id, and I only find out when <code class="inline">kubectl</code> says <code class="inline">Forbidden</code>.</p>
+
+<p>So the design splits the problem in two.</p>
+
+<table class="itable">
+  <thead><tr><th>Job</th><th>Done by</th><th>Can it make something up?</th></tr></thead>
+  <tbody>
+    <tr><td>Understand the question: which service, which fact, which environment</td><td><strong>Laya</strong>, a non-generative classifier</td><td>No. It can only <em>choose</em> among the options it is given</td></tr>
+    <tr><td>Produce the value</td><td><strong>A fact index</strong> extracted from the repos</td><td>No. It prints what the repo says</td></tr>
+  </tbody>
+</table>
+
+<p><a href="https://huggingface.co/convaiinnovations/laya">Laya</a> is a "System 1" decision model. You give it a <em>state</em> (my question) and typed <em>questions</em> (<code class="inline">choice</code>, <code class="inline">score</code>, yes/no), and it returns calibrated probabilities over the options in a single forward pass. It never generates text. The English checkpoint is ModernBERT-large plus a small decision head, 421M parameters in all.</p>
+
+<p>The worst Laya can do is pick the wrong option: the wrong field or the wrong service. Because its probabilities are calibrated, the system can <em>see</em> when that is likely and say "did you mean…" instead of guessing.</p>
+
+<style>
+.lsq-root .lsq-fig-system-overview .lbl { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 19px; }
+.lsq-root .lsq-fig-system-overview .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19px; }
+.lsq-root .lsq-fig-system-overview .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-system-overview .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+/* node text: mono file/path name over a soft serif description */
+.lsq-root .lsq-fig-system-overview .nm { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-system-overview .ds { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-system-overview .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-system-overview .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.lsq-root .lsq-fig-system-overview .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-system-overview .band { fill: none; stroke: var(--lsq-ink-faint); stroke-width: 1.6; }
+.lsq-root .lsq-fig-system-overview .box { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-system-overview .cyl { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-system-overview .cyl-top { fill: var(--lsq-bg-warm); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+/* accent = Laya: the model cylinders and the forward-pass node */
+.lsq-root .lsq-fig-system-overview .engine { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-system-overview .cyl-a { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-system-overview .cyl-a-top { fill: color-mix(in srgb, var(--lsq-accent) 22%, var(--lsq-bg-warm)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+/* label background mask: matches the panel fill so a dashed line
+   does not run through the text; drawn after the line, before the label. */
+.lsq-root .lsq-fig-system-overview .mask { fill: var(--lsq-panel); stroke: none; }
+.lsq-root .lsq-fig-system-overview .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-system-overview .emph:hover,
+.lsq-root .lsq-fig-system-overview .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-system-overview .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-system-overview">
+  <div class="diagram-label">System at a glance</div>
+  <svg viewBox="0 0 1100 542" role="img" aria-label="svcask system overview. Offline band: the shared repo cache feeds the index extractors, which build the data/index.json of about 200 records; datagen.py turns it into synthetic questions; finetune.py, also fed by the base Laya checkpoint, produces the fine-tuned laya-svc model. Online band: a question goes through a name shortlist and regex slots, one Laya forward pass, and answer.py, which renders the field into the answer. Dashed arrows carry the fine-tuned weights into Laya and the index facts into answer.py.">
+    <defs>
+      <marker id="lsq-so-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+    </defs>
+
+    <!-- ===== Offline band ===== -->
+    <rect x="6" y="6" width="1088" height="274" rx="6" class="band"></rect>
+    <text x="30" y="40" class="lbl-b">Offline: build the index, train the model</text>
+
+    <!-- flow arrows along the main row -->
+    <line x1="170" y1="191" x2="208" y2="191" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="360" y1="191" x2="398" y2="191" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="540" y1="191" x2="578" y2="191" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="710" y1="191" x2="748" y2="191" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="890" y1="191" x2="928" y2="191" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="820" y1="96" x2="820" y2="139" class="edge" marker-end="url(#lsq-so-ah)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="~/.cache/service-endpoint: deploy and app repos, shared with the skills">
+      <path d="M30 134 V248 A70 10 0 0 0 170 248 V134 z" class="cyl"></path>
+      <ellipse cx="100" cy="134" rx="70" ry="10" class="cyl-top"></ellipse>
+      <text x="100" y="163" text-anchor="middle">
+        <tspan x="100" class="nm">~/.cache/</tspan>
+        <tspan x="100" dy="19" class="nm">service-endpoint</tspan>
+        <tspan x="100" dy="19" class="ds">deploy + app repos</tspan>
+        <tspan x="100" dy="19" class="ds">(shared with</tspan>
+        <tspan x="100" dy="19" class="ds">the skills)</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="index_ml.py and index_web.py, the extractors">
+      <rect x="210" y="141" width="150" height="100" rx="10" class="box"></rect>
+      <text x="285" y="177" text-anchor="middle">
+        <tspan x="285" class="nm">index_ml.py +</tspan>
+        <tspan x="285" dy="19" class="nm">index_web.py</tspan>
+        <tspan x="285" dy="19" class="ds">extractors</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="data/index.json, about 200 service records">
+      <path d="M400 134 V248 A70 10 0 0 0 540 248 V134 z" class="cyl"></path>
+      <ellipse cx="470" cy="134" rx="70" ry="10" class="cyl-top"></ellipse>
+      <text x="470" y="182" text-anchor="middle">
+        <tspan x="470" class="nm">data/index.json</tspan>
+        <tspan x="470" dy="19" class="ds">about 200</tspan>
+        <tspan x="470" dy="19" class="ds">service records</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="datagen.py, synthetic questions">
+      <rect x="580" y="141" width="130" height="100" rx="10" class="box"></rect>
+      <text x="645" y="177" text-anchor="middle">
+        <tspan x="645" class="nm">datagen.py</tspan>
+        <tspan x="645" dy="19" class="ds">synthetic</tspan>
+        <tspan x="645" dy="19" class="ds">questions</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="models/laya, base checkpoint">
+      <path d="M750 29 V85 A70 9 0 0 0 890 85 V29 z" class="cyl-a"></path>
+      <ellipse cx="820" cy="29" rx="70" ry="9" class="cyl-a-top"></ellipse>
+      <text x="820" y="57" text-anchor="middle">
+        <tspan x="820" class="nm">models/laya</tspan>
+        <tspan x="820" dy="19" class="ds">base checkpoint</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="finetune.py, RLCD and calibration">
+      <rect x="750" y="141" width="140" height="100" rx="10" class="box"></rect>
+      <text x="820" y="177" text-anchor="middle">
+        <tspan x="820" class="nm">finetune.py</tspan>
+        <tspan x="820" dy="19" class="ds">RLCD +</tspan>
+        <tspan x="820" dy="19" class="ds">calibration</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="models/laya-svc, fine-tuned model">
+      <path d="M930 134 V248 A70 10 0 0 0 1070 248 V134 z" class="cyl-a"></path>
+      <ellipse cx="1000" cy="134" rx="70" ry="10" class="cyl-a-top"></ellipse>
+      <text x="1000" y="182" text-anchor="middle">
+        <tspan x="1000" class="nm">models/</tspan>
+        <tspan x="1000" dy="19" class="nm">laya-svc</tspan>
+        <tspan x="1000" dy="19" class="ds">fine-tuned</tspan>
+      </text>
+    </g>
+
+    <!-- ===== Cross-band dashed arrows (drawn under the online nodes) =====
+         weights: fine-tuned model -> Laya. facts: index.json -> answer.py.
+         The facts line breaks at x=555 so the weights line reads as passing over it. -->
+    <path d="M1000 262 V312 H555 V426" class="edge-dash" marker-end="url(#lsq-so-ah)"></path>
+    <path d="M470 262 V346 H549 M561 346 H810 V426" class="edge-dash" marker-end="url(#lsq-so-ah)"></path>
+    <rect class="mask" x="846" y="303" width="68" height="18"></rect>
+    <text x="880" y="316" class="lbl-xs" text-anchor="middle">weights</text>
+    <rect class="mask" x="664" y="337" width="52" height="18"></rect>
+    <text x="690" y="350" class="lbl-xs" text-anchor="middle">facts</text>
+
+    <!-- ===== Online band ===== -->
+    <rect x="6" y="376" width="1088" height="160" rx="6" class="band"></rect>
+    <text x="30" y="410" class="lbl-b">Online: one question, ~0.3 s</text>
+
+    <line x1="140" y1="470" x2="203" y2="470" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="395" y1="470" x2="458" y2="470" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="650" y1="470" x2="713" y2="470" class="edge" marker-end="url(#lsq-so-ah)"></line>
+    <line x1="905" y1="470" x2="968" y2="470" class="edge" marker-end="url(#lsq-so-ah)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="question">
+      <rect x="30" y="444" width="110" height="52" rx="26" class="box"></rect>
+      <text x="85" y="477" class="lbl" text-anchor="middle">question</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="name shortlist and regex slots">
+      <rect x="205" y="428" width="190" height="84" rx="10" class="box"></rect>
+      <text x="300" y="466" text-anchor="middle">
+        <tspan x="300" class="lbl-sm">name shortlist</tspan>
+        <tspan x="300" dy="20" class="lbl-sm">+ regex slots</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Laya, one forward pass">
+      <rect x="460" y="428" width="190" height="84" rx="14" class="engine"></rect>
+      <text x="555" y="465" text-anchor="middle">
+        <tspan x="555" class="lbl-b">Laya</tspan>
+        <tspan x="555" dy="24" class="lbl-sm">1 forward pass</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="answer.py, render the field">
+      <rect x="715" y="428" width="190" height="84" rx="10" class="box"></rect>
+      <text x="810" y="466" text-anchor="middle">
+        <tspan x="810" class="nm">answer.py</tspan>
+        <tspan x="810" dy="21" class="ds">render the field</tspan>
+      </text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="answer">
+      <rect x="970" y="444" width="100" height="52" rx="26" class="box"></rect>
+      <text x="1020" y="477" class="lbl" text-anchor="middle">answer</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">Laya only decides what you are asking; every value in the answer is read from the index built from the repos.</div>
+</div>
+
+<p>The rest of the post walks that picture left to right: getting the data, the JSON it becomes, what happens when you ask, generating training questions, fine-tuning, and the results.</p>
+
+<h2><span class="num">02</span>Getting the data</h2>
+
+<h3>Start from what the skills already know</h3>
+
+<p>The endpoint skill keeps <strong>shallow clones of every deploy and app repo</strong> in <code class="inline">~/.cache/service-endpoint</code>, refreshed through <code class="inline">gh</code> when they go stale. That cache became the raw material. svcask never makes a second copy.</p>
+
+<p>Our services live on two platforms with very different layouts. On the <strong>ML platform</strong>, every service has its own deploy repo and app repo, spread over two GitHub orgs. On the <strong>web platform</strong>, every service is a Helm chart directory inside one deploy monorepo, with code in a separate monorepo. Before any extractor was written, the agents sent out three read-only scouts to map <strong>where every fact lives</strong>, with measured coverage: one over the ML-platform repos, one over the web platform's two monorepos, and one over every skill to list the questions each one can answer and the exact function or doc section that answers it. That catalog became both the extraction spec and the question list.</p>
+
+<style>
+.lsq-root .lsq-fig-fact-sources .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19px; }
+.lsq-root .lsq-fig-fact-sources .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+/* node text: mono file name over a soft serif description */
+.lsq-root .lsq-fig-fact-sources .nm { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-fact-sources .nm-b { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; }
+.lsq-root .lsq-fig-fact-sources .ds { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+/* file chips: name (mono) over what it holds (serif) */
+.lsq-root .lsq-fig-fact-sources .cn { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-fact-sources .cr { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 16px; }
+.lsq-root .lsq-fig-fact-sources .cd { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-fact-sources .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-fact-sources .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.lsq-root .lsq-fig-fact-sources .rule { stroke: var(--lsq-ink-faint); stroke-width: 1.3; }
+.lsq-root .lsq-fig-fact-sources .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-fact-sources .frame { fill: none; stroke: var(--lsq-ink-faint); stroke-width: 1.6; }
+.lsq-root .lsq-fig-fact-sources .chip { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.4; }
+.lsq-root .lsq-fig-fact-sources .box { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-fact-sources .cyl { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-fact-sources .cyl-top { fill: var(--lsq-bg-warm); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-fact-sources .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-fact-sources .emph:hover,
+.lsq-root .lsq-fig-fact-sources .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-fact-sources .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-fact-sources">
+  <div class="diagram-label">Where each fact comes from</div>
+  <svg viewBox="0 0 1100 662" role="img" aria-label="Where each fact comes from. An ML platform service is described by seven files: .deploy-info.json, service.json, .platform.yaml, argo values and Chart, the per-environment helm values, the prometheus rule template, and the app repo. A web platform service is described by four sources: the platform-deploy values.yaml, the job-scheduler chart templates, CODEOWNERS and service-mapping.json, and the platform-code monorepo. index_ml.py reads the first group for about 60 services and index_web.py reads the second for about 150 services; both write data/index.json, with about 200 services, about 600 deployments and a build of about 15 seconds. The incident-responder runbook index adds runbook titles as aliases.">
+    <defs>
+      <marker id="lsq-fs-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+    </defs>
+
+    <!-- ===== Left column: ML platform service ===== -->
+    <rect x="10" y="8" width="470" height="470" rx="4" class="frame"></rect>
+    <line x1="10" y1="52" x2="480" y2="52" class="rule"></line>
+    <text x="245" y="36" text-anchor="middle">
+      <tspan class="lbl-b">ML platform service</tspan>
+      <tspan class="ds"> (two GitHub orgs)</tspan>
+    </text>
+
+    <g class="emph" tabindex="0" role="group" aria-label=".deploy-info.json: serviceId, engine ids">
+      <rect x="24" y="66" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="87" class="cn">.deploy-info.json</text>
+      <text x="38" y="107" class="cd">serviceId, engine ids</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="service.json: envs, regions, Sync or Worker">
+      <rect x="24" y="124" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="145" class="cn">service.json</text>
+      <text x="38" y="165" class="cd">envs, regions, Sync/Worker</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label=".platform.yaml: owner, rbac, cost centers, catalog id">
+      <rect x="24" y="182" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="203" class="cn">.platform.yaml</text>
+      <text x="38" y="223" class="cd">owner, rbac, cost centers, catalog id</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="argo/values.yaml and Chart.yaml: app repo, vault secrets, chart version">
+      <rect x="24" y="240" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="261" class="cn">argo/values.yaml + Chart.yaml</text>
+      <text x="38" y="281" class="cd">app repo, vault secrets, chart version</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="charts/svc/env/region/values.yaml: cluster, namespace, GPU, scaling, queues, Splunk">
+      <rect x="24" y="298" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="319" class="cn">charts/&lt;svc&gt;/&lt;env&gt;/&lt;region&gt;/values.yaml</text>
+      <text x="38" y="339" class="cd">cluster, namespace, GPU, scaling, queues, Splunk</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="templates/prometheus_rule.yaml: alert rules">
+      <rect x="24" y="356" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="377" class="cn">templates/prometheus_rule.yaml</text>
+      <text x="38" y="397" class="cd">alert rules</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="app repo: engine_definition.json, Makefile, Dockerfile, test scripts">
+      <rect x="24" y="414" width="442" height="50" rx="8" class="chip"></rect>
+      <text x="38" y="435" class="cr">app repo</text>
+      <text x="38" y="455" class="cd">engine_definition.json, Makefile, Dockerfile, test scripts</text>
+    </g>
+
+    <!-- ===== Right column: web platform service ===== -->
+    <rect x="520" y="8" width="570" height="296" rx="4" class="frame"></rect>
+    <line x1="520" y1="52" x2="1090" y2="52" class="rule"></line>
+    <text x="805" y="36" class="lbl-b" text-anchor="middle">web platform service</text>
+
+    <g class="emph" tabindex="0" role="group" aria-label="platform-deploy values.yaml per service, env and region: app_key, url_paths, workers, init_script">
+      <rect x="534" y="66" width="542" height="50" rx="8" class="chip"></rect>
+      <text x="548" y="87" class="cn">platform-deploy charts/&lt;svc&gt;/&lt;env&gt;/&lt;region&gt;/values.yaml</text>
+      <text x="548" y="107" class="cd">app_key, url_paths, workers, init_script</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="charts/job-scheduler templates: host formulas, GPU hosts, appIdMap">
+      <rect x="534" y="124" width="542" height="50" rx="8" class="chip"></rect>
+      <text x="548" y="145" class="cn">charts/job-scheduler templates</text>
+      <text x="548" y="165" class="cd">host formulas, GPU hosts, appIdMap</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="CODEOWNERS and service-mapping.json: owners, ServiceNow id">
+      <rect x="534" y="182" width="542" height="50" rx="8" class="chip"></rect>
+      <text x="548" y="203" class="cn">CODEOWNERS, service-mapping.json</text>
+      <text x="548" y="223" class="cd">owners, ServiceNow id</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="platform-code monorepo: registry.yaml, build/apps/app_*.py">
+      <rect x="534" y="240" width="542" height="50" rx="8" class="chip"></rect>
+      <text x="548" y="261" class="cr">platform-code monorepo</text>
+      <text x="548" y="281" class="cd">registry.yaml, build/apps/app_*.py</text>
+    </g>
+
+    <!-- ===== Extractors ===== -->
+    <line x1="245" y1="478" x2="245" y2="534" class="edge" marker-end="url(#lsq-fs-ah)"></line>
+    <line x1="805" y1="304" x2="805" y2="370" class="edge" marker-end="url(#lsq-fs-ah)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="index_ml.py, about 60 services">
+      <rect x="115" y="536" width="260" height="60" rx="10" class="box"></rect>
+      <text x="245" y="562" text-anchor="middle">
+        <tspan x="245" class="nm">index_ml.py</tspan>
+        <tspan x="245" dy="19" class="ds">about 60 services</tspan>
+      </text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="index_web.py, about 150 services">
+      <rect x="675" y="372" width="260" height="60" rx="10" class="box"></rect>
+      <text x="805" y="398" text-anchor="middle">
+        <tspan x="805" class="nm">index_web.py</tspan>
+        <tspan x="805" dy="19" class="ds">about 150 services</tspan>
+      </text>
+    </g>
+
+    <!-- ===== Central index + third source ===== -->
+    <line x1="375" y1="566" x2="428" y2="566" class="edge" marker-end="url(#lsq-fs-ah)"></line>
+    <path d="M805 432 V552 H632" class="edge" marker-end="url(#lsq-fs-ah)"></path>
+    <path d="M870 590 H632" class="edge-dash" marker-end="url(#lsq-fs-ah)"></path>
+    <text x="751" y="609" class="lbl-xs" text-anchor="middle">runbook titles as aliases</text>
+
+    <g class="emph" tabindex="0" role="group" aria-label="data/index.json: about 200 services, about 600 deployments, about 15 second build">
+      <path d="M430 530 V602 A100 14 0 0 0 630 602 V530 z" class="cyl"></path>
+      <ellipse cx="530" cy="530" rx="100" ry="14" class="cyl-top"></ellipse>
+      <text x="530" y="575" class="nm-b" text-anchor="middle">data/index.json</text>
+    </g>
+    <text x="530" y="646" class="lbl-xs" text-anchor="middle">about 200 services · about 600 deployments · ~15 s build</text>
+
+    <g class="emph" tabindex="0" role="group" aria-label="incident-responder runbook index">
+      <rect x="870" y="562" width="210" height="56" rx="10" class="box"></rect>
+      <text x="975" y="588" text-anchor="middle">
+        <tspan x="975" class="nm">incident-responder</tspan>
+        <tspan x="975" dy="19" class="ds">runbook index</tspan>
+      </text>
+    </g>
+  </svg>
+  <div class="diagram-caption">Every fact has one authoritative file; the extractors read them from the skills' shared repo cache.</div>
+</div>
+
+<p>The full build takes <strong>about 15 seconds</strong> from a warm cache.</p>
+
+<h3>Keeping it fresh</h3>
+
+<p>The index is only as good as the cache, so every answer checks the service it is about before answering.</p>
+
+<style>
+.lsq-root .lsq-fig-freshness-flow svg { max-width: 660px; margin: 0 auto; }
+.lsq-root .lsq-fig-freshness-flow .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 17px; }
+.lsq-root .lsq-fig-freshness-flow .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 18px; }
+.lsq-root .lsq-fig-freshness-flow .lbl-code { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 15px; }
+.lsq-root .lsq-fig-freshness-flow .lbl-note { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; }
+.lsq-root .lsq-fig-freshness-flow .lbl-note-b { fill: var(--lsq-accent); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+.lsq-root .lsq-fig-freshness-flow .lbl-yn { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; }
+.lsq-root .lsq-fig-freshness-flow .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-freshness-flow .edge-accent { stroke: var(--lsq-accent); stroke-width: 2.4; fill: none; }
+.lsq-root .lsq-fig-freshness-flow .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-freshness-flow .aa { fill: var(--lsq-accent); }
+.lsq-root .lsq-fig-freshness-flow .term { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.8; }
+.lsq-root .lsq-fig-freshness-flow .decision { fill: var(--lsq-panel); stroke: var(--lsq-accent); stroke-width: 1.8; stroke-linejoin: round; }
+.lsq-root .lsq-fig-freshness-flow .action { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-freshness-flow .answer { fill: color-mix(in srgb, var(--lsq-accent) 24%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 2.4; }
+.lsq-root .lsq-fig-freshness-flow .note { fill: color-mix(in srgb, var(--lsq-accent) 8%, var(--lsq-bg-warm)); stroke: var(--lsq-accent); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.lsq-root .lsq-fig-freshness-flow .note-bar { fill: var(--lsq-accent); }
+.lsq-root .lsq-fig-freshness-flow .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-freshness-flow .emph:hover,
+.lsq-root .lsq-fig-freshness-flow .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-freshness-flow .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-freshness-flow">
+  <div class="diagram-label">How the index stays fresh</div>
+  <svg viewBox="0 0 740 706" role="img" aria-label="Freshness flow. A question about service X first checks whether the cached repo is older than the 24 hour TTL. If yes, common.cache_clone(), the resolver skill's helper, refreshes it with a lock and atomic swap and keeps the stale clone if gh or VPN fails, then only service X is re-extracted. If no, a second check asks whether the cache changed after X was extracted because another skill refreshed it; if yes, re-extract X only, otherwise answer from the index. After a re-extract, index.json is saved and the answer comes from the index. Observed: the question is auto mask async re-cloned auto-mask-deploy and auto-mask-app and was answered in 13.3 seconds; the next questions took 0.2 seconds.">
+    <defs>
+      <marker id="lsq-ff-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+      <marker id="lsq-ff-aa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="aa"></path>
+      </marker>
+    </defs>
+
+    <!-- ===== edges (drawn first so nodes sit on top) ===== -->
+    <!-- start -> TTL check -->
+    <line x1="195" y1="62" x2="195" y2="98" class="edge" marker-end="url(#lsq-ff-ah)"></line>
+    <!-- TTL check: no -> cache-changed check (fast path) -->
+    <line x1="195" y1="230" x2="195" y2="283" class="edge" marker-end="url(#lsq-ff-ah)"></line>
+    <text x="207" y="262" class="lbl-yn">no</text>
+    <!-- cache-changed check: no -> answer (fast path) -->
+    <line x1="195" y1="465" x2="195" y2="510" class="edge" marker-end="url(#lsq-ff-ah)"></line>
+    <text x="207" y="493" class="lbl-yn">no</text>
+    <!-- TTL check: yes -> cache_clone (refresh path) -->
+    <line x1="345" y1="165" x2="418" y2="165" class="edge-accent" marker-end="url(#lsq-ff-aa)"></line>
+    <text x="381" y="153" class="lbl-yn" text-anchor="middle">yes</text>
+    <!-- cache-changed check: yes -> re-extract -->
+    <line x1="360" y1="375" x2="448" y2="375" class="edge-accent" marker-end="url(#lsq-ff-aa)"></line>
+    <text x="404" y="363" class="lbl-yn" text-anchor="middle">yes</text>
+    <!-- cache_clone -> re-extract -> save -> answer -->
+    <line x1="565" y1="230" x2="565" y2="343" class="edge-accent" marker-end="url(#lsq-ff-aa)"></line>
+    <line x1="565" y1="405" x2="565" y2="510" class="edge-accent" marker-end="url(#lsq-ff-aa)"></line>
+    <line x1="450" y1="540" x2="322" y2="540" class="edge-accent" marker-end="url(#lsq-ff-aa)"></line>
+
+    <!-- ===== nodes ===== -->
+    <g class="emph" tabindex="0" role="group" aria-label="Question about service X">
+      <rect x="70" y="18" width="250" height="44" rx="22" class="term"></rect>
+      <text x="195" y="46" class="lbl-sm" text-anchor="middle">question about service X</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Is the cached repo older than the TTL of 24 hours?">
+      <polygon points="195,100 345,165 195,230 45,165" class="decision"></polygon>
+      <text x="195" y="160" class="lbl-sm" text-anchor="middle">cached repo older than</text>
+      <text x="195" y="182" class="lbl-sm" text-anchor="middle">TTL (24 h)?</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Did the cache change after X was extracted? Another skill refreshed it.">
+      <polygon points="195,285 360,375 195,465 30,375" class="decision"></polygon>
+      <text x="195" y="356" class="lbl-sm" text-anchor="middle">cache changed after X</text>
+      <text x="195" y="378" class="lbl-sm" text-anchor="middle">was extracted?</text>
+      <text x="195" y="402" class="lbl-note" text-anchor="middle">(another skill refreshed it)</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="common.cache_clone(): the resolver skill's helper. Locked, atomic swap, keeps the stale clone if gh or VPN fails.">
+      <rect x="420" y="100" width="290" height="130" rx="12" class="action"></rect>
+      <text x="565" y="132" class="lbl-code" text-anchor="middle">common.cache_clone()</text>
+      <text x="565" y="158" class="lbl-sm" text-anchor="middle">the resolver skill's helper:</text>
+      <text x="565" y="180" class="lbl-sm" text-anchor="middle">locked, atomic swap, keeps the</text>
+      <text x="565" y="202" class="lbl-sm" text-anchor="middle">stale clone if gh/VPN fails</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Re-extract X only">
+      <rect x="450" y="345" width="230" height="60" rx="14" class="action"></rect>
+      <text x="565" y="381" class="lbl-sm" text-anchor="middle">re-extract X only</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Save index.json">
+      <rect x="450" y="512" width="230" height="56" rx="14" class="action"></rect>
+      <text x="565" y="546" class="lbl-sm" text-anchor="middle">save index.json</text>
+    </g>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Answer from index">
+      <rect x="70" y="512" width="250" height="56" rx="14" class="answer"></rect>
+      <text x="195" y="546" class="lbl-b" text-anchor="middle">answer from index</text>
+    </g>
+
+    <!-- ===== side note ===== -->
+    <g class="emph" tabindex="0" role="group" aria-label="Observed: is auto mask async re-cloned auto-mask-deploy and auto-mask-app and was answered in 13.3 seconds; next questions 0.2 seconds">
+      <rect x="30" y="610" width="680" height="76" class="note"></rect>
+      <rect x="30" y="610" width="6" height="76" class="note-bar"></rect>
+      <text x="58" y="640" class="lbl-sm">
+        <tspan class="lbl-note-b">observed:</tspan>
+        <tspan> "is auto mask async?" re-cloned auto-mask-deploy +</tspan>
+      </text>
+      <text x="58" y="664" class="lbl-sm">auto-mask-app, answered in 13.3 s; next questions 0.2 s</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">The index reuses the cache the skills already maintain, and never copies it.</div>
+</div>
+
+<p>It showed up in testing. Asking <em>"is auto mask async?"</em> found auto-mask's repos past the cache TTL, re-cloned <code class="inline">auto-mask-deploy</code> and <code class="inline">auto-mask-app</code> into the shared cache, and answered in 13.3 s. The next questions came back in 0.2 s again.</p>
+
+<h2><span class="num">03</span>The JSON: one record per service</h2>
+
+<p>Each service becomes one record in <code class="inline">data/index.json</code>. The schema is a contract in <code class="inline">svcask/schema.py</code>: both extractors emit exactly these keys, with <code class="inline">null</code>, <code class="inline">[]</code> or <code class="inline">{}</code> when a fact is unknown. Here is a record trimmed to one deployment (values anonymised):</p>
+
+<pre class="codeblock">{
+ "key": "ml:spot-fix",
+ "platform": "ml",
+ "name": "spot-fix",
+ "aliases": ["spot-fix-deploy", "spot_fix_v1", "spot-fix-v1", "spot fix deploy"],
+ "ids": {
+  "service_id": "svc-3b7e1d90a4c2458f9e6b2d70c18f5a44",
+  "engine_id": "Classification:spot-fix:svc-3b7e1d90a4c2458f9e6b2d70c18f5a44",
+  "catalog_id": "400117"
+ },
+ "repos": {
+  "deploy": {"org": "ml-org", "name": "spot-fix-deploy",
+             "url": "https://github.com/ml-org/spot-fix-deploy"},
+  "app":    {"org": "ml-org", "name": "spot-fix",
+             "url": "https://github.com/ml-org/spot-fix"}
+ },
+ "owners": {"owner": "jdoe", "rbac_write": "team-ml-writers"},
+ "deployments": [{
+   "env": "prod1", "tier": "prod", "region": "us-east",
+   "cluster": "k8s-prod-use1",
+   "namespace": "ns-ml-spot-fix-deploy--4e1a7c2b--7d90f3aa",
+   "mode": "sync", "run_mode": "predict",
+   "gateway": "https://ml-gateway.example.com/v2/predict",
+   "gpu": {"family": "nvidia-a10", "count": 1},
+   "scaling": {"min": 1, "max": 3, "cpu_target": 250, "queue_target": null, "autoscaler": "cpu"},
+   "logs": {"index": "ml-services", "sourcetype": "spot-fix-prod1-us-east"}
+ }],
+ "signing": {"enabled": true,
+             "vault_stage": "secret/ml/signing/spot-fix",
+             "vault_prod": "secret/ml/signing-prod/spot-fix"},
+ "alerts": [{"name": "SpotFixTooMany500s", "severity": "sev3", "for": "15m"}],
+ "engine": {"inputs": ["image", "masks", "mask_offsets"], "params": ["sign_output"]}
+}</pre>
+
+<p>The full record also carries <code class="inline">sources</code> (repo paths, mtimes and extraction time, which drive the freshness check), <code class="inline">versions</code>, <code class="inline">routes</code>, <code class="inline">test</code> and <code class="inline">warnings</code>. Warnings are data conflicts the extractor noticed, for example <em>"cost centers in .platform.yaml disagree with service.json"</em>, and an answer only shows the ones about the field you asked for.</p>
+
+<p>Deployments are <strong>per env × region × cluster</strong>, because that is how reality is shaped: one service's prod runs on two clusters with different platform versions. Every deployment-level answer can be narrowed by <code class="inline">prod</code>, <code class="inline">stage1</code>, <code class="inline">ap-tokyo</code> or <code class="inline">k8s-stage-use1</code>.</p>
+
+<h2><span class="num">04</span>What can you ask?</h2>
+
+<p>The agents turned the skill catalog into <strong>9 categories and 56 attributes</strong>, each with a short description. The descriptions are exactly the options Laya sees, so they are kept terse: the option budget is 192 tokens per question.</p>
+
+<table class="itable">
+  <thead><tr><th>Category</th><th>Attributes (examples)</th></tr></thead>
+  <tbody>
+    <tr><td>identity</td><td>service_id, engine_id, catalog_id, platform, name, description, owner, cost_center</td></tr>
+    <tr><td>code</td><td>app_repo, deploy_repo, versions, image</td></tr>
+    <tr><td>endpoint</td><td>endpoint, public_endpoint, routes, health, debug_ui, curl</td></tr>
+    <tr><td>deployment</td><td>environments, cluster, namespace, mode (sync/async), gpu, scaling, queues</td></tr>
+    <tr><td>observability</td><td>logs, grafana, monitoring_hosts, alerts, argocd, newrelic, runbook</td></tr>
+    <tr><td>auth</td><td>token, vault, signing, kube_access</td></tr>
+    <tr><td>interface</td><td>inputs, outputs, params</td></tr>
+    <tr><td>listing</td><td>list_all, by_region, by_mode, by_route, by_cluster, by_signing, by_owner</td></tr>
+    <tr><td>howto</td><td>add env, alerts, test on pod, trace a request, signing, upload, review a PR, incident, vault, kubectl</td></tr>
+  </tbody>
+</table>
+
+<p>On top of the attribute, Laya also picks the <strong>environment</strong> (any, dev, stage, prod or prerelease) and <strong>which service</strong> out of a shortlist of up to six candidates, or "none". Exact tokens are pulled out by regex, not the model: env cells like <code class="inline">stage1</code>, regions like <code class="inline">ap-tokyo</code>, clusters, routes like <code class="inline">/v1/segment/pick-subject</code>, and request ids. Exact strings are what regexes are for.</p>
+
+<h2><span class="num">05</span>What happens when you ask</h2>
+
+<style>
+.lsq-root .lsq-fig-question-path svg { max-width: 1000px; margin: 0 auto; }
+.lsq-root .lsq-fig-question-path svg text { font-variant-numeric: lining-nums; }
+.lsq-root .lsq-fig-question-path .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-question-path .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 18px; }
+.lsq-root .lsq-fig-question-path .lbl-code { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 15px; }
+.lsq-root .lsq-fig-question-path .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-question-path .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-question-path .edge-accent { stroke: var(--lsq-accent); stroke-width: 2.4; fill: none; }
+.lsq-root .lsq-fig-question-path .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; }
+.lsq-root .lsq-fig-question-path .edge-dash-accent { stroke: var(--lsq-accent); stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
+.lsq-root .lsq-fig-question-path .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-question-path .aa { fill: var(--lsq-accent); }
+.lsq-root .lsq-fig-question-path .life { stroke: var(--lsq-ink-faint); stroke-width: 1.3; stroke-dasharray: 2 6; fill: none; }
+.lsq-root .lsq-fig-question-path .life-accent { stroke: var(--lsq-accent-soft); stroke-width: 1.6; }
+.lsq-root .lsq-fig-question-path .head { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.8; }
+.lsq-root .lsq-fig-question-path .head-accent { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 2; }
+.lsq-root .lsq-fig-question-path .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-question-path .emph:hover,
+.lsq-root .lsq-fig-question-path .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-question-path .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-question-path">
+  <div class="diagram-label">One question, end to end</div>
+  <svg viewBox="0 0 1050 790" role="img" aria-label="Sequence of one question. You ask 'service id for sopt-fix service?' to nlu.py. nlu.py extracts regex slots (cells, regions, clusters, routes, request ids) and finds none, then shortlists by fuzzy alias match and gets spot-fix at 86.7. nlu.py sends Laya, the fine-tuned classifier, 12 choice questions in one forward pass: category, nine attribute questions, env and service. Laya returns identity 87% resolving to service_id, env any 94%, spot-fix 94%. nlu.py sends answer.py a Parse with attribute service_id, service ml:spot-fix, env any. answer.py ensures the index is fresh and reads ids.service_id from index.json, which returns svc-3b7e1d90. answer.py returns the answer to You, with a did-you-mean if unsure.">
+    <defs>
+      <marker id="lsq-qp-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+      <marker id="lsq-qp-aa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="aa"></path>
+      </marker>
+    </defs>
+
+    <!-- lifelines (drawn first; messages and heads sit on top) -->
+    <line x1="75" y1="66" x2="75" y2="775" class="life"></line>
+    <line x1="290" y1="66" x2="290" y2="775" class="life"></line>
+    <line x1="565" y1="66" x2="565" y2="775" class="life life-accent"></line>
+    <line x1="790" y1="66" x2="790" y2="775" class="life"></line>
+    <line x1="975" y1="66" x2="975" y2="775" class="life"></line>
+
+    <!-- heads -->
+    <g class="emph" tabindex="0" role="group" aria-label="You">
+      <rect x="25" y="14" width="100" height="52" rx="10" class="head"></rect>
+      <text x="75" y="46" class="lbl-b" text-anchor="middle">You</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="nlu.py">
+      <rect x="230" y="14" width="120" height="52" rx="10" class="head"></rect>
+      <text x="290" y="46" class="lbl-code" text-anchor="middle">nlu.py</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="Laya, fine-tuned">
+      <rect x="495" y="14" width="140" height="52" rx="10" class="head head-accent"></rect>
+      <text x="565" y="37" class="lbl-b" text-anchor="middle">Laya</text>
+      <text x="565" y="56" class="lbl-xs" text-anchor="middle">fine-tuned</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="answer.py">
+      <rect x="725" y="14" width="130" height="52" rx="10" class="head"></rect>
+      <text x="790" y="46" class="lbl-code" text-anchor="middle">answer.py</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="index.json">
+      <rect x="910" y="14" width="130" height="52" rx="10" class="head"></rect>
+      <text x="975" y="46" class="lbl-code" text-anchor="middle">index.json</text>
+    </g>
+
+    <!-- 1. You to nlu.py -->
+    <g class="emph" tabindex="0" role="group" aria-label="You ask nlu.py: service id for sopt-fix service?">
+      <line x1="77" y1="140" x2="288" y2="140" class="edge" marker-end="url(#lsq-qp-ah)"></line>
+      <text x="182" y="108" class="lbl-sm" text-anchor="middle">"service id for</text>
+      <text x="182" y="130" class="lbl-sm" text-anchor="middle">sopt-fix service?"</text>
+    </g>
+
+    <!-- 2. nlu.py regex slots (self) -->
+    <g class="emph" tabindex="0" role="group" aria-label="nlu.py extracts regex slots (cells, regions, clusters, routes, request ids): none">
+      <path d="M290 190 H316 V252 H292" class="edge" marker-end="url(#lsq-qp-ah)"></path>
+      <text x="330" y="204" class="lbl-sm">regex slots (cells, regions,</text>
+      <text x="330" y="226" class="lbl-sm">clusters, routes, request ids)</text>
+      <text x="330" y="248" class="lbl-sm">→ none</text>
+    </g>
+
+    <!-- 3. nlu.py fuzzy shortlist (self) -->
+    <g class="emph" tabindex="0" role="group" aria-label="nlu.py shortlists by fuzzy alias match: spot-fix 86.7">
+      <path d="M290 286 H316 V332 H292" class="edge" marker-end="url(#lsq-qp-ah)"></path>
+      <text x="330" y="302" class="lbl-sm">shortlist by fuzzy alias match</text>
+      <text x="330" y="324" class="lbl-sm">→ [spot-fix 86.7]</text>
+    </g>
+
+    <!-- 4. nlu.py to Laya -->
+    <g class="emph" tabindex="0" role="group" aria-label="nlu.py sends Laya 12 choice questions in one forward pass: category, 9 attribute, env, service">
+      <line x1="292" y1="430" x2="563" y2="430" class="edge-accent" marker-end="url(#lsq-qp-aa)"></line>
+      <text x="427" y="376" class="lbl-sm" text-anchor="middle">12 choice questions, one</text>
+      <text x="427" y="398" class="lbl-sm" text-anchor="middle">forward pass (category,</text>
+      <text x="427" y="420" class="lbl-sm" text-anchor="middle">9× attribute, env, service)</text>
+    </g>
+
+    <!-- 5. Laya to nlu.py (return) -->
+    <g class="emph" tabindex="0" role="group" aria-label="Laya returns: identity 87% resolves to service_id, env any 94%, spot-fix 94%">
+      <line x1="563" y1="500" x2="292" y2="500" class="edge-dash-accent" marker-end="url(#lsq-qp-aa)"></line>
+      <text x="427" y="468" class="lbl-sm" text-anchor="middle">identity 87% → service_id ·</text>
+      <text x="427" y="490" class="lbl-sm" text-anchor="middle">env any 94% · spot-fix 94%</text>
+    </g>
+
+    <!-- 6. nlu.py to answer.py -->
+    <g class="emph" tabindex="0" role="group" aria-label="nlu.py sends answer.py Parse(attribute=service_id, service=ml:spot-fix, env=any)">
+      <line x1="292" y1="592" x2="788" y2="592" class="edge" marker-end="url(#lsq-qp-ah)"></line>
+      <text x="304" y="546" class="lbl-xs">Parse(attribute=service_id,</text>
+      <text x="304" y="564" class="lbl-xs">service=ml:spot-fix,</text>
+      <text x="304" y="582" class="lbl-xs">env=any)</text>
+    </g>
+
+    <!-- 7. answer.py to index.json -->
+    <g class="emph" tabindex="0" role="group" aria-label="answer.py ensures the index is fresh, then reads ids.service_id from index.json">
+      <line x1="792" y1="650" x2="973" y2="650" class="edge" marker-end="url(#lsq-qp-ah)"></line>
+      <text x="882" y="618" class="lbl-sm" text-anchor="middle">ensure fresh, then</text>
+      <text x="882" y="640" class="lbl-sm" text-anchor="middle">read ids.service_id</text>
+    </g>
+
+    <!-- 8. index.json to answer.py (return) -->
+    <g class="emph" tabindex="0" role="group" aria-label="index.json returns svc-3b7e1d90…">
+      <line x1="973" y1="705" x2="792" y2="705" class="edge-dash" marker-end="url(#lsq-qp-ah)"></line>
+      <text x="882" y="695" class="lbl-xs" text-anchor="middle">svc-3b7e1d90…</text>
+    </g>
+
+    <!-- 9. answer.py to You (return) -->
+    <g class="emph" tabindex="0" role="group" aria-label="answer.py returns the answer to You, with a did-you-mean if unsure">
+      <line x1="788" y1="745" x2="77" y2="745" class="edge-dash" marker-end="url(#lsq-qp-ah)"></line>
+      <text x="427" y="735" class="lbl-sm" text-anchor="middle">answer (+ "did you mean" if unsure)</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">The typo is absorbed by the fuzzy shortlist; Laya picks the field and the service; the value comes from the index.</div>
+</div>
+
+<p><strong>The shortlist (no model).</strong> Every service name, alias, per-env app key and <em>specific</em> route segment is an alias. The question is scored against them with typo-tolerant matching (rapidfuzz, length-weighted, generic words like <code class="inline">service</code> or <code class="inline">deploy</code> count less), and the top six services above a threshold become Laya's options. Two lessons made this work:</p>
+
+<ul>
+  <li><strong>Route segments are aliases only when they are specific.</strong> Every web-platform service exposes <code class="inline">/endpoints</code>, <code class="inline">/docs</code> and <code class="inline">/status</code>, so "endpoints" fuzzy-matched the word "endpoint" in every question about endpoints. Segments that are generic or shared by more than two services are dropped.</li>
+  <li><strong>An alias cannot be another service's name.</strong> A copy-pasted template repo called its app repo <code class="inline">auto-mask</code>, which made "auto mask" ambiguous. Aliases that equal another service's canonical name are dropped.</li>
+</ul>
+
+<p><strong>One Laya forward pass.</strong> All questions for one query go into a single <code class="inline">predict</code> call: the category, the attribute question of every category, the environment and the service. The parser picks the best category first and then its best attribute. Training only ever asks the attribute question of the correct category, so the other categories' answers are noise and are never used on their own.</p>
+
+<p><strong>Guardrails.</strong> A low-confidence service pick lists the runner-ups ("did you mean …"). If Laya says "none" but one candidate is an unambiguous name or route match (score 90 or more and 15 points ahead of the next), svcask answers for it and <strong>says so</strong>. That is how <em>"public endpoint for pick-subject service"</em> resolves to <code class="inline">image-core</code>: pick-subject is a route of image-core, not a service. An uncertain attribute (under 30%) starts the answer with the alternative readings.</p>
+
+<h2><span class="num">06</span>Four questions, traced</h2>
+
+<p>Diagrams only go so far, so here are four questions run through the fine-tuned model, with the exact options Laya was given and the probabilities it returned. The probabilities are printed from the running system; only the names are swapped.</p>
+
+<h3>1. "service id for spot-fix service?"</h3>
+
+<style>
+.lsq-root .lsq-fig-payload-anatomy svg { max-width: 1000px; margin: 0 auto; }
+.lsq-root .lsq-fig-payload-anatomy svg text { font-variant-numeric: lining-nums; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-sm.dim { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-payload-anatomy .lbl-q { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 18px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 17px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-b .sub { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 16px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-mono { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-xs-ink { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-payload-anatomy .lbl-note { fill: var(--lsq-ink-faint); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; }
+.lsq-root .lsq-fig-payload-anatomy .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
+.lsq-root .lsq-fig-payload-anatomy .val { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-payload-anatomy .val-hi { fill: var(--lsq-ink); font-weight: 700; }
+.lsq-root .lsq-fig-payload-anatomy .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-payload-anatomy .edge-accent { stroke: var(--lsq-accent); stroke-width: 2.4; fill: none; }
+.lsq-root .lsq-fig-payload-anatomy .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.lsq-root .lsq-fig-payload-anatomy .rule { stroke: var(--lsq-rule-strong); stroke-width: 1.3; }
+.lsq-root .lsq-fig-payload-anatomy .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-payload-anatomy .aa { fill: var(--lsq-accent); }
+/* fixed option lists: solid frame. rebuilt-per-query list: dashed accent. */
+.lsq-root .lsq-fig-payload-anatomy .pane { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-payload-anatomy .pane-dyn { fill: color-mix(in srgb, var(--lsq-accent) 7%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; stroke-dasharray: 7 4; }
+.lsq-root .lsq-fig-payload-anatomy .tag { fill: var(--lsq-bg-warm); stroke: var(--lsq-ink-faint); stroke-width: 1.3; }
+.lsq-root .lsq-fig-payload-anatomy .tag-dyn { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.3; }
+.lsq-root .lsq-fig-payload-anatomy .tag-txt { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-payload-anatomy .track { fill: color-mix(in srgb, var(--lsq-rule-strong) 55%, var(--lsq-panel)); }
+.lsq-root .lsq-fig-payload-anatomy .bar { fill: var(--lsq-ink-faint); }
+.lsq-root .lsq-fig-payload-anatomy .bar-hi { fill: var(--lsq-accent); }
+.lsq-root .lsq-fig-payload-anatomy .note { fill: none; stroke: var(--lsq-ink-faint); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.lsq-root .lsq-fig-payload-anatomy .engine { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-payload-anatomy .chip { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.5; }
+.lsq-root .lsq-fig-payload-anatomy .answer { fill: var(--lsq-accent); stroke: none; }
+.lsq-root .lsq-fig-payload-anatomy .answer-txt { fill: var(--lsq-panel); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; font-weight: 700; }
+.lsq-root .lsq-fig-payload-anatomy .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-payload-anatomy .emph:hover,
+.lsq-root .lsq-fig-payload-anatomy .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-payload-anatomy .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-payload-anatomy">
+  <div class="diagram-label">One question, twelve choices</div>
+  <svg viewBox="0 0 1100 774" role="img" aria-label="One question, twelve choices. The query 'service id for spot-fix service?' goes through a single Laya forward pass, which fills four option lists. Three are fixed text in schema.py: category with 9 options (identity 0.934), attr_identity with 8 options (service_id 0.935) and env with 5 options (any 0.936). The fourth, service, is rebuilt from index.json on every question (ml:spot-fix 0.939, none 0.061). The other 8 attr_* questions are near-uniform, never trained, so ignored. The pick is P(identity) times P(service_id given identity), 0.934 times 0.935, which is 87 percent; answer.py reads ids.service_id and returns svc-3b7e1d90.">
+    <defs>
+      <marker id="lsq-pa-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+      <marker id="lsq-pa-aa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="aa"></path>
+      </marker>
+    </defs>
+
+    <!-- legend: where each option list comes from -->
+    <rect x="16" y="26" width="44" height="26" rx="5" class="pane"></rect>
+    <text x="72" y="38" class="lbl-sm">fixed text in <tspan class="mono">schema.py</tspan></text>
+    <text x="72" y="58" class="lbl-sm dim">(retrain to change)</text>
+    <rect x="16" y="78" width="44" height="26" rx="5" class="pane-dyn"></rect>
+    <text x="72" y="90" class="lbl-sm">rebuilt from <tspan class="mono">index.json</tspan></text>
+    <text x="72" y="110" class="lbl-sm dim">on every question</text>
+    <rect x="16" y="136" width="44" height="15" rx="3" class="track"></rect>
+    <rect x="16" y="136" width="30" height="15" rx="3" class="bar-hi"></rect>
+    <text x="72" y="142" class="lbl-sm">bar length = probability</text>
+    <text x="72" y="162" class="lbl-sm dim">(full track = 1.0)</text>
+
+    <!-- query to Laya -->
+    <g class="emph" tabindex="0" role="group" aria-label="query: service id for spot-fix service?">
+      <rect x="16" y="240" width="300" height="44" rx="22" class="chip"></rect>
+      <text x="166" y="268" class="lbl-q" text-anchor="middle">“service id for spot-fix service?”</text>
+    </g>
+    <line x1="166" y1="284" x2="166" y2="330" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="Laya, one forward pass">
+      <rect x="26" y="332" width="280" height="60" rx="14" class="engine"></rect>
+      <text x="166" y="368" class="lbl-b" text-anchor="middle">Laya · one forward pass</text>
+    </g>
+
+    <!-- dashed side note: the untrained attr_* heads -->
+    <line x1="166" y1="392" x2="166" y2="430" class="edge-dash" marker-end="url(#lsq-pa-ah)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="the other 8 attr_* questions are near-uniform (max 0.12 to 0.34): never trained, so ignored">
+      <rect x="16" y="432" width="300" height="82" rx="8" class="note"></rect>
+      <text x="166" y="458" class="lbl-sm dim" text-anchor="middle">the other 8 <tspan class="mono">attr_*</tspan> questions are</text>
+      <text x="166" y="480" class="lbl-sm dim" text-anchor="middle">near-uniform (max 0.12–0.34):</text>
+      <text x="166" y="502" class="lbl-sm dim" text-anchor="middle">never trained, so ignored</text>
+    </g>
+
+    <!-- fan-out: Laya to four option lists -->
+    <line x1="306" y1="362" x2="344" y2="362" class="edge"></line>
+    <line x1="344" y1="107" x2="344" y2="602" class="edge"></line>
+    <circle cx="344" cy="362" r="3.6" class="ah"></circle>
+    <line x1="344" y1="107" x2="370" y2="107" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+    <line x1="344" y1="277" x2="370" y2="277" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+    <line x1="344" y1="447" x2="370" y2="447" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+    <line x1="344" y1="602" x2="370" y2="602" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+
+    <!-- the four option lists -->
+    <g class="emph" tabindex="0" role="group" aria-label="category, 9 fixed options: identity 0.934, code 0.008, endpoint 0.008, deployment 0.008, +5 more at 0.008">
+      <rect x="372" y="24" width="712" height="166" rx="10" class="pane"></rect>
+      <text x="388" y="48" class="lbl-b">category<tspan class="sub" dx="8">· 9 fixed options</tspan></text>
+      <line x1="372" y1="58" x2="1084" y2="58" class="rule"></line>
+      <rect x="979.8" y="31" width="92.2" height="22" rx="11" class="tag"></rect>
+      <text x="1025.9" y="46" class="tag-txt" text-anchor="middle">schema.py</text>
+      <rect x="522" y="63" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="63" width="410.96" height="15" rx="3" class="bar-hi"></rect>
+      <text x="510" y="75" class="lbl-xs-ink" text-anchor="end">identity</text>
+      <text x="976" y="75" class="val val-hi">0.934</text>
+      <rect x="522" y="87" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="87" width="3.52" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="99" class="lbl-xs-ink" text-anchor="end">code</text>
+      <text x="976" y="99" class="val">0.008</text>
+      <rect x="522" y="111" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="111" width="3.52" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="123" class="lbl-xs-ink" text-anchor="end">endpoint</text>
+      <text x="976" y="123" class="val">0.008</text>
+      <rect x="522" y="135" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="135" width="3.52" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="147" class="lbl-xs-ink" text-anchor="end">deployment</text>
+      <text x="976" y="147" class="val">0.008</text>
+      <text x="522" y="171" class="lbl-note">+5 more at 0.008</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="attr_identity, 8 fixed options: service_id 0.935, engine_id 0.009, catalog_id 0.009, +5 more at 0.009">
+      <rect x="372" y="206" width="712" height="142" rx="10" class="pane"></rect>
+      <text x="388" y="230" class="lbl-b">attr_identity<tspan class="sub" dx="8">· 8 fixed options</tspan></text>
+      <line x1="372" y1="240" x2="1084" y2="240" class="rule"></line>
+      <rect x="979.8" y="213" width="92.2" height="22" rx="11" class="tag"></rect>
+      <text x="1025.9" y="228" class="tag-txt" text-anchor="middle">schema.py</text>
+      <rect x="522" y="245" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="245" width="411.4" height="15" rx="3" class="bar-hi"></rect>
+      <text x="510" y="257" class="lbl-xs-ink" text-anchor="end">service_id</text>
+      <text x="976" y="257" class="val val-hi">0.935</text>
+      <rect x="522" y="269" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="269" width="3.96" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="281" class="lbl-xs-ink" text-anchor="end">engine_id</text>
+      <text x="976" y="281" class="val">0.009</text>
+      <rect x="522" y="293" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="293" width="3.96" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="305" class="lbl-xs-ink" text-anchor="end">catalog_id</text>
+      <text x="976" y="305" class="val">0.009</text>
+      <text x="522" y="329" class="lbl-note">+5 more at 0.009</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="env, 5 fixed options: any 0.936, prod 0.016, stage 0.016, dev 0.016, prerelease 0.016">
+      <rect x="372" y="364" width="712" height="166" rx="10" class="pane"></rect>
+      <text x="388" y="388" class="lbl-b">env<tspan class="sub" dx="8">· 5 fixed options</tspan></text>
+      <line x1="372" y1="398" x2="1084" y2="398" class="rule"></line>
+      <rect x="979.8" y="371" width="92.2" height="22" rx="11" class="tag"></rect>
+      <text x="1025.9" y="386" class="tag-txt" text-anchor="middle">schema.py</text>
+      <rect x="522" y="403" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="403" width="411.84" height="15" rx="3" class="bar-hi"></rect>
+      <text x="510" y="415" class="lbl-xs-ink" text-anchor="end">any</text>
+      <text x="976" y="415" class="val val-hi">0.936</text>
+      <rect x="522" y="427" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="427" width="7.04" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="439" class="lbl-xs-ink" text-anchor="end">prod</text>
+      <text x="976" y="439" class="val">0.016</text>
+      <rect x="522" y="451" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="451" width="7.04" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="463" class="lbl-xs-ink" text-anchor="end">stage</text>
+      <text x="976" y="463" class="val">0.016</text>
+      <rect x="522" y="475" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="475" width="7.04" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="487" class="lbl-xs-ink" text-anchor="end">dev</text>
+      <text x="976" y="487" class="val">0.016</text>
+      <rect x="522" y="499" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="499" width="7.04" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="511" class="lbl-xs-ink" text-anchor="end">prerelease</text>
+      <text x="976" y="511" class="val">0.016</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="service, built per query from the shortlist: ml:spot-fix 0.939, none 0.061">
+      <rect x="372" y="546" width="712" height="112" rx="10" class="pane-dyn"></rect>
+      <text x="388" y="570" class="lbl-b">service<tspan class="sub" dx="8">· built per query from the shortlist</tspan></text>
+      <line x1="372" y1="580" x2="1084" y2="580" class="rule"></line>
+      <rect x="972" y="553" width="100" height="22" rx="11" class="tag-dyn"></rect>
+      <text x="1022" y="568" class="tag-txt" text-anchor="middle">index.json</text>
+      <rect x="522" y="585" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="585" width="413.16" height="15" rx="3" class="bar-hi"></rect>
+      <text x="510" y="597" class="lbl-xs-ink" text-anchor="end">ml:spot-fix</text>
+      <text x="976" y="597" class="val val-hi">0.939</text>
+      <text x="522" y="618" class="lbl-xs">spot-fix (ml) aka spot-fix-deploy, spot_fix_v1</text>
+      <rect x="522" y="627" width="440" height="15" rx="3" class="track"></rect>
+      <rect x="522" y="627" width="26.84" height="15" rx="3" class="bar"></rect>
+      <text x="510" y="639" class="lbl-xs-ink" text-anchor="end">none</text>
+      <text x="976" y="639" class="val">0.061</text>
+    </g>
+
+    <!-- result chain -->
+    <line x1="420" y1="658" x2="420" y2="696" class="edge-accent" marker-end="url(#lsq-pa-aa)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="pick = P(identity) times P(service_id given identity) = 0.934 times 0.935 = 87 percent">
+      <rect x="16" y="698" width="460" height="60" rx="10" class="engine"></rect>
+      <text x="246" y="723" class="lbl-mono" text-anchor="middle">pick = P(identity) × P(service_id | identity)</text>
+      <text x="246" y="744" class="lbl-mono" text-anchor="middle">= 0.934 × 0.935 = 87%</text>
+    </g>
+    <line x1="478" y1="728" x2="518" y2="728" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="answer.py reads ids.service_id">
+      <rect x="520" y="698" width="240" height="60" rx="10" class="pane"></rect>
+      <text x="640" y="723" class="lbl-mono" text-anchor="middle">answer.py reads</text>
+      <text x="640" y="744" class="lbl-mono" text-anchor="middle">ids.service_id</text>
+    </g>
+    <line x1="762" y1="728" x2="802" y2="728" class="edge" marker-end="url(#lsq-pa-ah)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="answer: svc-3b7e1d90">
+      <rect x="804" y="698" width="280" height="60" rx="10" class="answer"></rect>
+      <text x="944" y="734" class="answer-txt" text-anchor="middle">svc-3b7e1d90…</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">Laya only ever sees labelled options; three option sets are fixed, the service options come from the index at question time.</div>
+</div>
+
+<p>Laya gets <strong>twelve multiple-choice questions</strong> in one forward pass. Each option is a label plus a short description, and Laya returns a probability for every option:</p>
+
+<table class="itable">
+  <thead><tr><th>Question</th><th>Options</th><th>What Laya returned</th></tr></thead>
+  <tbody>
+    <tr><td>category</td><td>9, fixed</td><td><strong>identity 0.934</strong>, every other category 0.008</td></tr>
+    <tr><td>attr_identity</td><td>8, fixed</td><td><strong>service_id 0.935</strong>, engine_id 0.009, catalog_id 0.009, …</td></tr>
+    <tr><td>the other 8 attr_* questions</td><td>3 to 10 each, fixed</td><td>near-uniform (the largest single value is 0.34)</td></tr>
+    <tr><td>env</td><td>5, fixed</td><td><strong>any 0.936</strong>, prod / stage / dev / prerelease 0.016 each</td></tr>
+    <tr><td>service</td><td>shortlist + "none"</td><td><strong>ml:spot-fix 0.939</strong>, none 0.061</td></tr>
+  </tbody>
+</table>
+
+<p>The service question is the only one whose options change per question. For this one the shortlist found a single candidate (lexical score 101), so Laya saw exactly this:</p>
+
+<pre class="codeblock">"service": {
+  "type": "choice",
+  "instructions": "Which service is the question about?",
+  "criteria": {
+    "ml:spot-fix": "spot-fix (ml) aka spot-fix-deploy, spot_fix_v1",
+    "none": "no specific service, or none of these"
+  }
+}</pre>
+
+<p>The eight attribute questions for the <em>other</em> categories come out close to flat. That is expected: training only ever asks the attribute question of the correct category, so the model has no opinion elsewhere, which is exactly why the parser picks the category first. The final pick is P(identity) × P(service_id | identity) = 0.934 × 0.935 ≈ <strong>87%</strong>, the number in the explain line at the top of this post. Then <code class="inline">answer.py</code> reads <code class="inline">ids.service_id</code> from the record.</p>
+
+<h3>2. "public endpoint for pick-subject service"</h3>
+
+<p>pick-subject is not a service. It is a route (<code class="inline">/v1/segment/pick-subject</code>) that the web-platform service <code class="inline">image-core</code> exposes, so the shortlist only finds it through a route alias:</p>
+
+<table class="itable">
+  <thead><tr><th>Step</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>shortlist</td><td>web:image-core <strong>91.8</strong> (route alias "pick subject"), web:vector-tools 61.6</td></tr>
+    <tr><td>category / attribute</td><td><strong>endpoint 0.934</strong> → <strong>public_endpoint 0.937</strong></td></tr>
+    <tr><td>env</td><td><strong>any 0.936</strong></td></tr>
+    <tr><td>service</td><td><strong>none 0.937</strong>, image-core 0.032, vector-tools 0.032</td></tr>
+  </tbody>
+</table>
+
+<p>Laya is right to be unsure: nothing in the question <em>names</em> a service. This is where the guardrail earns its keep. image-core scored 91.8, above the 90 threshold and 30 points ahead of the runner-up, so svcask answers for it and says so:</p>
+
+<pre class="codeblock"><span class="c">(picked web:image-core by name/route match; Laya was unsure which service you meant)</span>
+web:image-core  [public_endpoint]
+Public hosts:
+  prod/us-west/k8s-prod-usw1: image-core.example.com, image-core-cdn.example.com
+  …</pre>
+
+<h3>3. "namespace of spot-fix in ap-tokyo prod"</h3>
+
+<p>Here the regex and the model split the work. The regex pulls out <code class="inline">ap-tokyo</code> as an exact region; Laya decides the tier.</p>
+
+<table class="itable">
+  <thead><tr><th>Step</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>regex slots</td><td>regions = <strong>[ap-tokyo]</strong></td></tr>
+    <tr><td>category / attribute</td><td><strong>deployment 0.934</strong> → <strong>namespace 0.936</strong></td></tr>
+    <tr><td>env</td><td><strong>prod 0.936</strong></td></tr>
+    <tr><td>service</td><td><strong>ml:spot-fix 0.939</strong></td></tr>
+  </tbody>
+</table>
+
+<p>The service has six deployments. The answer engine keeps the ones where tier = prod <em>and</em> region = ap-tokyo, which leaves exactly one, and prints it with a ready-to-run command:</p>
+
+<pre class="codeblock">ml:spot-fix  [namespace · prod]
+Namespace / label:
+  prod1/ap-tokyo/k8s-prod-apt1: ns-ml-spot-fix-deploy--b52c19e0--3fa8d614 -l gitrepo=ml-org--spot-fix
+  kubectl --context k8s-prod-apt1 -n ns-ml-spot-fix-deploy--b52c19e0--3fa8d614 get pods -l gitrepo=ml-org--spot-fix</pre>
+
+<h3>4. "which services run in ap-tokyo"</h3>
+
+<p>No service is named, so the shortlist is empty and Laya is not even asked the service question. It answers <strong>listing 0.934 → by_region 0.936</strong>, and the listing runs over the whole index with the <code class="inline">ap-tokyo</code> slot as the filter:</p>
+
+<pre class="codeblock">15 match(es):
+  ml:spot-fix: prod1, stage1
+  ml:auto-mask: prod3, stage3, stage4
+  ml:clutter-detect: prod2, stage2
+  …
+  ml:embed-gen: prod1</pre>
+
+<h2><span class="num">07</span>Teaching Laya our domain</h2>
+
+<p>Out of the box, Laya is a generalist. Zero-shot, with 56 domain-specific attributes, it got <strong>10%</strong> of the realistic questions fully right. That was a surprise, because the very first sanity check used four options and looked perfect. Always test with the real option set.</p>
+
+<p>Fine-tuning needs labelled examples, so the agents generated them from the index itself.</p>
+
+<style>
+.lsq-root .lsq-fig-training-data svg { max-width: 960px; margin: 0 auto; }
+.lsq-root .lsq-fig-training-data svg text { font-variant-numeric: lining-nums; }
+.lsq-root .lsq-fig-training-data .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19px; }
+.lsq-root .lsq-fig-training-data .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-training-data .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-training-data .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-training-data .edge-accent { stroke: var(--lsq-accent); stroke-width: 2.4; fill: none; }
+.lsq-root .lsq-fig-training-data .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.lsq-root .lsq-fig-training-data .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-training-data .aa { fill: var(--lsq-accent); }
+/* train side: accent-tinted, solid; held-out side: panel fill, dashed, grey. */
+.lsq-root .lsq-fig-training-data .engine { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-training-data .chip { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.5; }
+.lsq-root .lsq-fig-training-data .held { fill: var(--lsq-panel); stroke: var(--lsq-ink-faint); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lsq-root .lsq-fig-training-data .src { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-training-data .cyl { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-training-data .cyl-top { fill: var(--lsq-bg-warm); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-training-data .cyl-acc { fill: var(--lsq-panel); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-training-data .cyl-top-acc { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-training-data .cyl-held { fill: var(--lsq-panel); stroke: var(--lsq-ink-faint); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lsq-root .lsq-fig-training-data .cyl-top-held { fill: var(--lsq-bg-warm); stroke: var(--lsq-ink-faint); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lsq-root .lsq-fig-training-data .frame-train { fill: none; stroke: color-mix(in srgb, var(--lsq-accent) 55%, var(--lsq-bg-warm)); stroke-width: 1.6; }
+.lsq-root .lsq-fig-training-data .frame-held { fill: none; stroke: var(--lsq-ink-faint); stroke-width: 1.6; stroke-dasharray: 6 4; }
+/* label background mask: matches the panel fill so a frame border
+   doesn't run through the text; drawn after the border, before the label. */
+.lsq-root .lsq-fig-training-data .mask { fill: var(--lsq-panel); stroke: none; }
+.lsq-root .lsq-fig-training-data .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-training-data .emph:hover,
+.lsq-root .lsq-fig-training-data .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-training-data .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-training-data">
+  <div class="diagram-label">How training data is made</div>
+  <svg viewBox="0 0 960 784" role="img" aria-label="Generating training data. index.json with about 200 services splits into most services for training and about 20 held-out services. 828 phrasing templates, at least 14 per attribute, split into 660 train templates and 168 held-out templates. The train pair is filled with casual names, typos, environment, cell and region words and Slack-style filler, then shortlisted exactly like inference with 25 percent of candidate orders shuffled, giving train.jsonl: 40,000 rows become 150,167 items. Each item carries a soft target of 0.94 on the correct option. The held-out pair goes through the same fill and shortlist into eval.jsonl, built from templates and services the model never saw.">
+    <defs>
+      <marker id="lsq-td-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+      <marker id="lsq-td-aa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="aa"></path>
+      </marker>
+    </defs>
+
+    <!-- train / held-out frames (behind everything else) -->
+    <rect x="20" y="238" width="450" height="530" rx="4" class="frame-train"></rect>
+    <rect x="490" y="238" width="450" height="530" rx="4" class="frame-held"></rect>
+    <rect class="mask" x="28" y="228" width="58" height="20"></rect>
+    <text x="36" y="242" class="lbl-xs" text-anchor="start">train</text>
+    <rect class="mask" x="498" y="228" width="84" height="20"></rect>
+    <text x="506" y="242" class="lbl-xs" text-anchor="start">held-out</text>
+
+    <!-- splits: index.json to services, templates to templates (nested, no crossings) -->
+    <path d="M340 66 H130 V260" class="edge" marker-end="url(#lsq-td-ah)"></path>
+    <path d="M620 66 H830 V260" class="edge-dash" marker-end="url(#lsq-td-ah)"></path>
+    <path d="M360 222 V260" class="edge" marker-end="url(#lsq-td-ah)"></path>
+    <path d="M600 222 V260" class="edge-dash" marker-end="url(#lsq-td-ah)"></path>
+
+    <!-- sources -->
+    <g class="emph" tabindex="0" role="group" aria-label="index.json, about 200 services">
+      <path d="M340 32 V96 A140 12 0 0 0 620 96 V32 z" class="cyl"></path>
+      <ellipse cx="480" cy="32" rx="140" ry="12" class="cyl-top"></ellipse>
+      <text x="480" y="68" class="lbl-b" text-anchor="middle">index.json</text>
+      <text x="480" y="90" class="lbl-sm" text-anchor="middle">about 200 services</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="828 phrasing templates, at least 14 per attribute">
+      <rect x="330" y="142" width="300" height="80" rx="8" class="src"></rect>
+      <text x="480" y="176" class="lbl-b" text-anchor="middle">828 phrasing templates</text>
+      <text x="480" y="200" class="lbl-sm" text-anchor="middle">(≥14 per attribute)</text>
+    </g>
+
+    <!-- split halves -->
+    <g class="emph" tabindex="0" role="group" aria-label="most services go to train">
+      <rect x="30" y="262" width="200" height="50" rx="8" class="chip"></rect>
+      <text x="130" y="293" class="lbl-sm" text-anchor="middle"><tspan class="lbl-b">most</tspan> train services</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="660 train templates">
+      <rect x="260" y="262" width="200" height="50" rx="8" class="chip"></rect>
+      <text x="360" y="293" class="lbl-sm" text-anchor="middle"><tspan class="lbl-b">660</tspan> train templates</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="168 held-out templates">
+      <rect x="500" y="262" width="200" height="50" rx="8" class="held"></rect>
+      <text x="600" y="293" class="lbl-sm" text-anchor="middle"><tspan class="lbl-b">168</tspan> held-out templates</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="about 20 held-out services">
+      <rect x="730" y="262" width="200" height="50" rx="8" class="held"></rect>
+      <text x="830" y="293" class="lbl-sm" text-anchor="middle"><tspan class="lbl-b">~20</tspan> held-out services</text>
+    </g>
+
+    <!-- each pair merges into its own pipeline -->
+    <path d="M130 312 V334 H245" class="edge-accent"></path>
+    <path d="M360 312 V334 H245" class="edge-accent"></path>
+    <path d="M245 334 V356" class="edge-accent" marker-end="url(#lsq-td-aa)"></path>
+    <path d="M600 312 V334 H715" class="edge-dash"></path>
+    <path d="M830 312 V334 H715" class="edge-dash"></path>
+    <path d="M715 334 V356" class="edge-dash" marker-end="url(#lsq-td-ah)"></path>
+
+    <!-- train pipeline -->
+    <g class="emph" tabindex="0" role="group" aria-label="Fill slots: casual names, typos, env, cell and region words, Slack-style filler">
+      <rect x="45" y="358" width="400" height="88" rx="14" class="engine"></rect>
+      <text x="245" y="384" class="lbl-b" text-anchor="middle">fill slots</text>
+      <text x="245" y="408" class="lbl-sm" text-anchor="middle">casual names, typos,</text>
+      <text x="245" y="430" class="lbl-sm" text-anchor="middle">env / cell / region words, Slack-style filler</text>
+    </g>
+    <path d="M245 446 V478" class="edge-accent" marker-end="url(#lsq-td-aa)"></path>
+    <g class="emph" tabindex="0" role="group" aria-label="Shortlist exactly like inference, 25 percent of candidate orders shuffled">
+      <rect x="45" y="480" width="400" height="76" rx="14" class="engine"></rect>
+      <text x="245" y="512" class="lbl-b" text-anchor="middle">shortlist exactly like inference</text>
+      <text x="245" y="536" class="lbl-sm" text-anchor="middle">(25% candidate order shuffled)</text>
+    </g>
+    <path d="M245 556 V590" class="edge-accent" marker-end="url(#lsq-td-aa)"></path>
+    <g class="emph" tabindex="0" role="group" aria-label="train.jsonl: 40,000 rows to 150,167 items">
+      <path d="M45 606 V698 A200 14 0 0 0 445 698 V606 z" class="cyl-acc"></path>
+      <ellipse cx="245" cy="606" rx="200" ry="14" class="cyl-top-acc"></ellipse>
+      <text x="245" y="658" class="lbl-b" text-anchor="middle">train.jsonl</text>
+      <text x="245" y="688" class="lbl-sm" text-anchor="middle">40,000 rows → 150,167 items</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="Legend: soft target of 0.94 on the correct option">
+      <rect x="77" y="724" width="336" height="30" rx="15" class="chip"></rect>
+      <text x="245" y="743" class="lbl-xs" text-anchor="middle">soft target: 0.94 on the correct option</text>
+    </g>
+
+    <!-- held-out pipeline (same steps, dashed) -->
+    <g class="emph" tabindex="0" role="group" aria-label="Same slot filling as the train side">
+      <rect x="515" y="358" width="400" height="88" rx="14" class="held"></rect>
+      <text x="715" y="395" class="lbl-b" text-anchor="middle">fill slots</text>
+      <text x="715" y="419" class="lbl-sm" text-anchor="middle">same as the train side</text>
+    </g>
+    <path d="M715 446 V478" class="edge-dash" marker-end="url(#lsq-td-ah)"></path>
+    <g class="emph" tabindex="0" role="group" aria-label="Same shortlist as the train side">
+      <rect x="515" y="480" width="400" height="76" rx="14" class="held"></rect>
+      <text x="715" y="512" class="lbl-b" text-anchor="middle">shortlist</text>
+      <text x="715" y="536" class="lbl-sm" text-anchor="middle">same as the train side</text>
+    </g>
+    <path d="M715 556 V590" class="edge-dash" marker-end="url(#lsq-td-ah)"></path>
+    <g class="emph" tabindex="0" role="group" aria-label="eval.jsonl: never-seen templates and services">
+      <path d="M515 606 V698 A200 14 0 0 0 915 698 V606 z" class="cyl-held"></path>
+      <ellipse cx="715" cy="606" rx="200" ry="14" class="cyl-top-held"></ellipse>
+      <text x="715" y="660" class="lbl-b" text-anchor="middle">eval.jsonl</text>
+      <text x="715" y="686" class="lbl-sm" text-anchor="middle">never-seen templates AND services</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">Evaluation uses phrasings and services the model never saw, so the accuracy numbers are honest.</div>
+</div>
+
+<p>Three decisions mattered:</p>
+
+<ul>
+  <li><strong>Honest evaluation.</strong> The eval set uses <strong>templates and services the model never saw</strong>. Training shortlists are built only from train services, so a held-out service never appears even as a distractor. There is also an independent set of 80 realistic questions, written separately from the training templates and in a different style, including the three that started all this.</li>
+  <li><strong>Train on inference-shaped inputs.</strong> Service candidates come from the same shortlist function the live system uses, so if the right service is not in the shortlist, the label is "none", just like at runtime. A quarter of the rows shuffle the candidate order; otherwise the model learns "always pick the first one".</li>
+  <li><strong>Soft targets.</strong> Laya's training reads a <em>distribution</em> per question: 0.94 on the correct option and the rest spread evenly.</li>
+</ul>
+
+<p>A training row, trimmed (names swapped):</p>
+
+<pre class="codeblock">{
+ "state": "incident response steps for job-sceduler-preview on stage thanks!",
+ "questions": {
+  "category": {"type": "choice",
+               "instructions": "What kind of information is the question asking for?",
+               "criteria": {"identity": "ids, name, platform, owner or description of a service",
+                            "code": "source repo, deploy repo, versions or docker image",
+                            "…": "7 more"}},
+  "service": {"type": "choice",
+              "instructions": "Which service is the question about?",
+              "criteria": {"web:job-scheduler-preview": "job-scheduler-preview (web) aka job_scheduler, …",
+                           "web:job-scheduler": "job-scheduler (web) aka …",
+                           "web:latency-probe": "…", "web:text-gen-partner": "…",
+                           "none": "no specific service, or none of these"}}
+ },
+ "gold": {
+  "category":   {"probabilities": {"howto": 0.94, "...": "rest spread"}},
+  "attr_howto": {"probabilities": {"howto_incident": 0.94}},
+  "env":        {"probabilities": {"stage": 0.94}},
+  "service":    {"probabilities": {"web:job-scheduler-preview": 0.94}}
+ },
+ "meta": {"template_id": "howto_incident#7", "split": "train", "n_candidates": 4}
+}</pre>
+
+<p>Note the typo ("sceduler") and the near-duplicate distractor (<code class="inline">job-scheduler</code>). That is exactly what the shortlist produces in real use.</p>
+
+<h2><span class="num">08</span>Fine-tuning</h2>
+
+<p>An agent adapted Laya's own single-device fine-tuning script (Apache-2.0). Its method, RLCD, combines a policy-gradient term rewarded by proper scoring rules with a soft cross-entropy against the target distribution, then fits calibration temperatures at the end.</p>
+
+<style>
+.lsq-root .lsq-fig-rlcd-loop .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19px; }
+.lsq-root .lsq-fig-rlcd-loop .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-rlcd-loop .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-rlcd-loop .lbl-note { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-style: italic; }
+.lsq-root .lsq-fig-rlcd-loop .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-rlcd-loop .edge-accent { stroke: var(--lsq-accent); stroke-width: 2.4; fill: none; }
+.lsq-root .lsq-fig-rlcd-loop .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.lsq-root .lsq-fig-rlcd-loop .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-rlcd-loop .aa { fill: var(--lsq-accent); }
+/* accent = the reward-driven parts (policy-gradient term, loss, final model) */
+.lsq-root .lsq-fig-rlcd-loop .engine { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-rlcd-loop .box { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-rlcd-loop .note { fill: none; stroke: var(--lsq-ink-faint); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.lsq-root .lsq-fig-rlcd-loop .cyl-acc { fill: var(--lsq-panel); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-rlcd-loop .cyl-top-acc { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+/* label background mask: matches the panel fill so a connector line does not run through the text */
+.lsq-root .lsq-fig-rlcd-loop .mask { fill: var(--lsq-panel); stroke: none; }
+.lsq-root .lsq-fig-rlcd-loop .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-rlcd-loop .emph:hover,
+.lsq-root .lsq-fig-rlcd-loop .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-rlcd-loop .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-rlcd-loop">
+  <div class="diagram-label">The fine-tuning loop</div>
+  <svg viewBox="0 0 1000 796" role="img" aria-label="The RLCD fine-tuning loop. A batch of items, each a query, one typed question and a soft target, goes through a forward pass producing logits per option from the ModernBERT-large encoder and decision head, 421 million parameters. Two loss terms branch off: a policy-gradient term using 4 noisy logit samples with a reward from proper scoring rules, spherical 0.75 plus ranked-probability 1.0, and a soft cross-entropy against the target distribution. Both feed a single loss, which goes to AdamW with encoder learning rate 2.5e-5, head 1e-4, cosine schedule and gradient clip 1.0, and loops back to the next batch. From AdamW, every epoch saves checkpoint_latest; after the last epoch one temperature per question type is fit on a held-out slice, producing models/laya-svc. A side note: the loss goes negative because it includes a reward term.">
+    <defs>
+      <marker id="lsq-rl-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+      <marker id="lsq-rl-aa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="aa"></path>
+      </marker>
+    </defs>
+
+    <!-- main flow: batch, forward pass, two loss terms, loss, AdamW -->
+    <path d="M405 90 V128" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <path d="M405 214 V240 H220 V264" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <path d="M405 214 V240 H590 V264" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <path d="M220 384 V410 H405 V430" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <path d="M590 384 V410 H405 V430" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <path d="M405 500 V538" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+
+    <!-- loop back to the next batch -->
+    <path d="M635 579 H800 V55 H607" class="edge-accent" marker-end="url(#lsq-rl-aa)"></path>
+    <rect class="mask" x="758" y="304" width="84" height="22"></rect>
+    <text x="800" y="320" class="lbl-sm" text-anchor="middle">next step</text>
+
+    <!-- outputs: checkpoint every epoch; temperature fit after the last -->
+    <path d="M200 618 V690" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <rect class="mask" x="146" y="644" width="108" height="20"></rect>
+    <text x="200" y="658" class="lbl-xs" text-anchor="middle">every epoch</text>
+    <path d="M500 618 V690" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+    <rect class="mask" x="410" y="644" width="180" height="20"></rect>
+    <text x="500" y="658" class="lbl-xs" text-anchor="middle">after the last epoch</text>
+    <path d="M655 730 H723" class="edge" marker-end="url(#lsq-rl-ah)"></path>
+
+    <!-- batch + forward pass -->
+    <g class="emph" tabindex="0" role="group" aria-label="Batch of items: query, one typed question and a soft target">
+      <rect x="205" y="20" width="400" height="70" rx="14" class="box"></rect>
+      <text x="405" y="49" class="lbl-b" text-anchor="middle">batch of items</text>
+      <text x="405" y="73" class="lbl-sm" text-anchor="middle">query + one typed question + soft target</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="Forward pass: logits per option from the ModernBERT-large encoder and decision head, 421 million parameters">
+      <rect x="175" y="130" width="460" height="84" rx="14" class="box"></rect>
+      <text x="405" y="165" class="lbl-b" text-anchor="middle">forward pass: logits per option</text>
+      <text x="405" y="189" class="lbl-sm" text-anchor="middle">ModernBERT-large encoder + decision head, 421M</text>
+    </g>
+
+    <!-- the two loss terms -->
+    <g class="emph" tabindex="0" role="group" aria-label="Policy-gradient term: 4 noisy logit samples, reward from proper scoring rules, spherical 0.75 plus ranked-probability 1.0">
+      <rect x="30" y="266" width="380" height="118" rx="14" class="engine"></rect>
+      <text x="220" y="295" class="lbl-b" text-anchor="middle">policy-gradient term</text>
+      <text x="220" y="322" class="lbl-sm" text-anchor="middle">4 noisy logit samples,</text>
+      <text x="220" y="344" class="lbl-sm" text-anchor="middle">reward = proper scoring rules</text>
+      <text x="220" y="366" class="lbl-sm" text-anchor="middle">(spherical 0.75 + ranked-prob 1.0)</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="Soft cross-entropy against the target distribution">
+      <rect x="460" y="266" width="260" height="118" rx="14" class="box"></rect>
+      <text x="590" y="318" class="lbl-b" text-anchor="middle">soft cross-entropy</text>
+      <text x="590" y="342" class="lbl-sm" text-anchor="middle">vs the target distribution</text>
+    </g>
+
+    <!-- loss + side note -->
+    <g class="emph" tabindex="0" role="group" aria-label="Loss">
+      <circle cx="405" cy="466" r="34" class="engine"></circle>
+      <text x="405" y="472" class="lbl-b" text-anchor="middle">loss</text>
+    </g>
+    <path d="M320 466 H369" class="edge-dash"></path>
+    <g class="emph" tabindex="0" role="group" aria-label="Side note: loss goes negative because it includes a reward term">
+      <rect x="100" y="440" width="220" height="52" rx="8" class="note"></rect>
+      <text x="210" y="462" class="lbl-note" text-anchor="middle">loss goes negative:</text>
+      <text x="210" y="484" class="lbl-note" text-anchor="middle">it includes a reward term</text>
+    </g>
+
+    <!-- optimizer -->
+    <g class="emph" tabindex="0" role="group" aria-label="AdamW: encoder 2.5e-5, head 1e-4, cosine schedule, gradient clip 1.0">
+      <rect x="175" y="540" width="460" height="78" rx="14" class="box"></rect>
+      <text x="405" y="573" class="lbl-b" text-anchor="middle">AdamW</text>
+      <text x="405" y="597" class="lbl-sm" text-anchor="middle">encoder 2.5e-5 · head 1e-4 · cosine · grad clip 1.0</text>
+    </g>
+
+    <!-- outputs -->
+    <g class="emph" tabindex="0" role="group" aria-label="checkpoint_latest, written every epoch">
+      <rect x="100" y="692" width="200" height="76" rx="14" class="box"></rect>
+      <text x="200" y="736" class="lbl-b" text-anchor="middle">checkpoint_latest</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="After the last epoch, fit one temperature per question type on a held-out slice">
+      <rect x="345" y="692" width="310" height="76" rx="14" class="box"></rect>
+      <text x="500" y="724" class="lbl-sm" text-anchor="middle">fit one temperature per question type</text>
+      <text x="500" y="748" class="lbl-sm" text-anchor="middle">on a held-out slice</text>
+    </g>
+    <g class="emph" tabindex="0" role="group" aria-label="models/laya-svc">
+      <path d="M725 700 V760 A125 12 0 0 0 975 760 V700 z" class="cyl-acc"></path>
+      <ellipse cx="850" cy="700" rx="125" ry="12" class="cyl-top-acc"></ellipse>
+      <text x="850" y="742" class="lbl-b" text-anchor="middle">models/laya-svc</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">Proper scoring rules reward honest probabilities, which is why answer confidences mean something.</div>
+</div>
+
+<p>Proper scoring rules reward <em>honest</em> probabilities, which is why the confidence numbers in answers mean something: about 0.93 when the model is right, lower when it is wrong. The calibration slice is held out by row, so the same question never shows up in both training and calibration. And yes, the loss goes negative during training. It includes a reward term, so falling means improving.</p>
+
+<p>The fine-tuned model was trained on a single rented A100: 40,000 generated questions (150,167 training items), 6 epochs at batch size 32 in bf16, about an hour and a half end to end.</p>
+
+<h2><span class="num">09</span>Results</h2>
+
+<p>"Fully right" means the attribute, environment and service are <em>all</em> correct, which is what you need for a correct answer.</p>
+
+<style>
+.lsq-root .lsq-fig-accuracy-bars .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-accuracy-bars .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 17px; }
+.lsq-root .lsq-fig-accuracy-bars .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-accuracy-bars .val { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
+.lsq-root .lsq-fig-accuracy-bars .val-tuned { fill: var(--lsq-ink); font-weight: 700; }
+.lsq-root .lsq-fig-accuracy-bars .axis { stroke: var(--lsq-ink-faint); stroke-width: 1.6; }
+.lsq-root .lsq-fig-accuracy-bars .grid { stroke: var(--lsq-rule-strong); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.lsq-root .lsq-fig-accuracy-bars .bar-base { fill: var(--lsq-ink-faint); }
+.lsq-root .lsq-fig-accuracy-bars .bar-tuned { fill: var(--lsq-accent); }
+/* label mask: matches the panel fill so a gridline does not run through the group title */
+.lsq-root .lsq-fig-accuracy-bars .mask { fill: var(--lsq-panel); stroke: none; }
+.lsq-root .lsq-fig-accuracy-bars .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-accuracy-bars .emph:hover,
+.lsq-root .lsq-fig-accuracy-bars .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-accuracy-bars .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-accuracy-bars">
+  <div class="diagram-label">Accuracy, base vs fine-tuned</div>
+  <svg viewBox="0 0 900 436" role="img" aria-label="Accuracy of the base Laya and the fine-tuned Laya on three question sets. Realistic questions (80), fully right: base Laya 10.1%, fine-tuned Laya 94.9%. Held-out generated questions (3,000), fully right: base Laya 14.9%, fine-tuned Laya 89.5%. Service picked correctly (realistic): base Laya 20.3%, fine-tuned Laya 98.4%.">
+    <!-- legend -->
+    <rect x="40" y="6" width="16" height="16" rx="3" class="bar-base"></rect>
+    <text x="64" y="20" class="lbl-sm">base Laya</text>
+    <rect x="180" y="6" width="16" height="16" rx="3" class="bar-tuned"></rect>
+    <text x="204" y="20" class="lbl-sm">fine-tuned Laya</text>
+
+    <!-- gridlines + axis labels -->
+    <line x1="40" y1="44" x2="40" y2="390" class="axis"></line>
+    <text x="40" y="416" class="lbl-xs" text-anchor="middle">0%</text>
+    <line x1="240" y1="44" x2="240" y2="390" class="grid"></line>
+    <text x="240" y="416" class="lbl-xs" text-anchor="middle">25%</text>
+    <line x1="440" y1="44" x2="440" y2="390" class="grid"></line>
+    <text x="440" y="416" class="lbl-xs" text-anchor="middle">50%</text>
+    <line x1="640" y1="44" x2="640" y2="390" class="grid"></line>
+    <text x="640" y="416" class="lbl-xs" text-anchor="middle">75%</text>
+    <line x1="840" y1="44" x2="840" y2="390" class="grid"></line>
+    <text x="840" y="416" class="lbl-xs" text-anchor="middle">100%</text>
+
+    <!-- groups -->
+    <rect class="mask" x="46" y="58" width="358" height="26"></rect>
+    <g class="emph" tabindex="0" role="group" aria-label="Realistic questions (80), fully right: base Laya 10.1%, fine-tuned Laya 94.9%">
+      <text x="52" y="76" class="lbl-b">Realistic questions (80), fully right</text>
+      <rect x="40" y="90" width="80.8" height="26" rx="3" class="bar-base"></rect>
+      <text x="128.8" y="109" class="val">10.1%</text>
+      <rect x="40" y="122" width="759.2" height="26" rx="3" class="bar-tuned"></rect>
+      <text x="807.2" y="141" class="val val-tuned">94.9%</text>
+    </g>
+
+    <rect class="mask" x="46" y="176" width="470" height="26"></rect>
+    <g class="emph" tabindex="0" role="group" aria-label="Held-out generated questions (3,000), fully right: base Laya 14.9%, fine-tuned Laya 89.5%">
+      <text x="52" y="194" class="lbl-b">Held-out generated questions (3,000), fully right</text>
+      <rect x="40" y="208" width="119.2" height="26" rx="3" class="bar-base"></rect>
+      <text x="167.2" y="227" class="val">14.9%</text>
+      <rect x="40" y="240" width="716" height="26" rx="3" class="bar-tuned"></rect>
+      <text x="764" y="259" class="val val-tuned">89.5%</text>
+    </g>
+
+    <rect class="mask" x="46" y="294" width="349" height="26"></rect>
+    <g class="emph" tabindex="0" role="group" aria-label="Service picked correctly (realistic): base Laya 20.3%, fine-tuned Laya 98.4%">
+      <text x="52" y="312" class="lbl-b">Service picked correctly (realistic)</text>
+      <rect x="40" y="326" width="162.4" height="26" rx="3" class="bar-base"></rect>
+      <text x="210.4" y="345" class="val">20.3%</text>
+      <rect x="40" y="358" width="787.2" height="26" rx="3" class="bar-tuned"></rect>
+      <text x="835.2" y="377" class="val val-tuned">98.4%</text>
+    </g>
+  </svg>
+  <div class="diagram-caption">“Fully right” means attribute, environment and service are all correct; held-out = templates and services the model never trained on.</div>
+</div>
+
+<p>The 80 realistic questions are independent of the training templates:</p>
+
+<table class="itable">
+  <thead><tr><th>Model</th><th>Fully right</th><th>Category</th><th>Attribute</th><th>Env</th><th>Service</th></tr></thead>
+  <tbody>
+    <tr><td>Base Laya (zero-shot)</td><td>10.1%</td><td>43.0%</td><td>35.4%</td><td>88.6%</td><td>20.3%</td></tr>
+    <tr><td><strong>Fine-tuned Laya</strong></td><td><strong>94.9%</strong></td><td><strong>98.7%</strong></td><td><strong>97.5%</strong></td><td><strong>98.7%</strong></td><td><strong>98.4%</strong></td></tr>
+  </tbody>
+</table>
+
+<p>On 3,000 held-out generated questions (phrasings <em>and</em> services it never trained on), the fine-tuned model is fully right <strong>89.5%</strong> of the time against 14.9% for the base model, and picks the right service 99.8% of the time against 43.2%.</p>
+
+<p>The fine-tuned model's four remaining misses on the realistic set:</p>
+
+<table class="itable">
+  <thead><tr><th>Question</th><th>Expected</th><th>Got</th></tr></thead>
+  <tbody>
+    <tr><td>public endpoint for pick-subject service</td><td>public_endpoint · image-core</td><td>public_endpoint · <strong>no service</strong>; the name/route fallback still answers image-core</td></tr>
+    <tr><td>where does the code for auto mask live</td><td>app_repo · any env</td><td>app_repo · <strong>prod</strong>: the right answer, with an extra env filter</td></tr>
+    <tr><td>object erase prod instance types</td><td>gpu</td><td><strong>cluster</strong></td></tr>
+    <tr><td>do we page on auto-mask prod errors</td><td>alerts</td><td><strong>health</strong></td></tr>
+  </tbody>
+</table>
+
+<p>These numbers do not include the name/route fallback, so the live system does a little better. The misses are neighbouring intents that share words ("instance" and cluster, "page on errors" and health); more phrasing templates for those pairs is the obvious next step.</p>
+
+<h2><span class="num">10</span>A new service ships: do I retrain?</h2>
+
+<p>No. A new service only needs the index rebuilt. Retraining is for new <em>kinds</em> of questions.</p>
+
+<style>
+.lsq-root .lsq-fig-new-service-flow .lbl-sm { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 16px; }
+.lsq-root .lsq-fig-new-service-flow .lbl-sm.dim { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-new-service-flow .lbl-md { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-size: 18px; }
+.lsq-root .lsq-fig-new-service-flow .lbl-b { fill: var(--lsq-ink); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 17px; }
+.lsq-root .lsq-fig-new-service-flow .lbl-mono { fill: var(--lsq-ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; }
+.lsq-root .lsq-fig-new-service-flow .lbl-xs { fill: var(--lsq-ink-mid); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+.lsq-root .lsq-fig-new-service-flow .lbl-note { fill: var(--lsq-ink-mid); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 16px; }
+.lsq-root .lsq-fig-new-service-flow .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
+.lsq-root .lsq-fig-new-service-flow .strong { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+.lsq-root .lsq-fig-new-service-flow .edge { stroke: var(--lsq-ink-mid); stroke-width: 2; fill: none; }
+.lsq-root .lsq-fig-new-service-flow .edge-accent { stroke: var(--lsq-accent); stroke-width: 2.4; fill: none; }
+.lsq-root .lsq-fig-new-service-flow .edge-dash { stroke: var(--lsq-ink-mid); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+.lsq-root .lsq-fig-new-service-flow .rule { stroke: var(--lsq-ink-faint); stroke-width: 1.3; }
+.lsq-root .lsq-fig-new-service-flow .rule-dash { stroke: var(--lsq-ink-faint); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.lsq-root .lsq-fig-new-service-flow .ah { fill: var(--lsq-ink-mid); }
+.lsq-root .lsq-fig-new-service-flow .aa { fill: var(--lsq-accent); }
+/* main path: solid frames, accent where it is "the thing that runs" */
+.lsq-root .lsq-fig-new-service-flow .pane { fill: var(--lsq-panel); stroke: var(--lsq-ink-mid); stroke-width: 1.6; }
+.lsq-root .lsq-fig-new-service-flow .stage { fill: color-mix(in srgb, var(--lsq-accent) 14%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-new-service-flow .engine { fill: color-mix(in srgb, var(--lsq-accent) 12%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-new-service-flow .chip { fill: color-mix(in srgb, var(--lsq-accent) 16%, var(--lsq-panel)); stroke: var(--lsq-accent); stroke-width: 1.5; }
+.lsq-root .lsq-fig-new-service-flow .cyl { fill: var(--lsq-panel); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-new-service-flow .cyl-top { fill: var(--lsq-bg-warm); stroke: var(--lsq-accent); stroke-width: 1.8; }
+.lsq-root .lsq-fig-new-service-flow .answer { fill: var(--lsq-accent); stroke: none; }
+.lsq-root .lsq-fig-new-service-flow .answer-txt { fill: var(--lsq-panel); font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19px; }
+/* side branches + note: dashed, no fill, so they read as secondary */
+.lsq-root .lsq-fig-new-service-flow .branch { fill: none; stroke: var(--lsq-ink-faint); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lsq-root .lsq-fig-new-service-flow .note { fill: var(--lsq-panel); stroke: var(--lsq-ink-faint); stroke-width: 1.4; }
+.lsq-root .lsq-fig-new-service-flow .emph { transition: filter 0.15s ease; outline: none; }
+.lsq-root .lsq-fig-new-service-flow .emph:hover,
+.lsq-root .lsq-fig-new-service-flow .emph:focus-visible {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lsq-accent) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lsq-root .lsq-fig-new-service-flow .emph { transition: none; }
+}
+</style>
+<div class="diagram lsq-fig-new-service-flow">
+  <div class="diagram-label">A new service ships</div>
+  <svg viewBox="0 0 1100 766" role="img" aria-label="A new service ships: what do I run? Main path: a new deploy repo or merged web app triggers python -m svcask.index_build --refresh (or :rebuild in the REPL), about 15 seconds. Discovery rules: the ML platform looks for a deploy repo with .deploy-info.json and service.json, re-listing the two ML-platform orgs via gh; the web platform looks for a directory under charts/ in platform-deploy, pulled fresh. index.json gains the record. On the next question the shortlist offers it as an option and Laya picks among the options (held-out services: right 2,029 of 2,031), giving the answer. Side branch one: a nickname that appears in no repo is added as an alias back into index.json, with no retraining. Side branch two: a new attribute, category or reworded option in schema.py needs datagen, finetune, evaluate, the only case that retrains. Note: the per-answer refresh updates known services only; it never discovers new ones.">
+    <defs>
+      <marker id="lsq-ns-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="ah"></path>
+      </marker>
+      <marker id="lsq-ns-aa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" class="aa"></path>
+      </marker>
+    </defs>
+
+    <!-- main path (left column, x 16..576) -->
+    <g class="emph" tabindex="0" role="group" aria-label="event: new deploy repo or web app merged">
+      <rect x="106" y="16" width="380" height="46" rx="23" class="chip"></rect>
+      <text x="296" y="45" class="lbl-md" text-anchor="middle">new deploy repo / web app merged</text>
+    </g>
+    <line x1="296" y1="62" x2="296" y2="98" class="edge-accent" marker-end="url(#lsq-ns-aa)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="python -m svcask.index_build --refresh, or :rebuild in the REPL, about 15 seconds">
+      <rect x="16" y="100" width="560" height="76" rx="10" class="stage"></rect>
+      <text x="296" y="131" class="lbl-mono" text-anchor="middle">python -m svcask.index_build --refresh</text>
+      <text x="296" y="157" class="lbl-sm dim" text-anchor="middle">(or <tspan class="mono">:rebuild</tspan> in the REPL) · <tspan class="strong">~15 s</tspan></text>
+    </g>
+    <line x1="296" y1="176" x2="296" y2="212" class="edge-accent" marker-end="url(#lsq-ns-aa)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="discovery rules. ML platform: deploy repo has .deploy-info.json and service.json, re-lists the two ML-platform orgs via gh. Web platform: a directory under charts/ in platform-deploy, pulled fresh.">
+      <rect x="16" y="214" width="560" height="146" rx="10" class="pane"></rect>
+      <text x="36" y="241" class="lbl-b">discovery rules</text>
+      <line x1="16" y1="253" x2="576" y2="253" class="rule"></line>
+      <text x="36" y="279" class="lbl-sm"><tspan class="strong">ML:</tspan> deploy repo has <tspan class="mono">.deploy-info.json</tspan> + <tspan class="mono">service.json</tspan></text>
+      <text x="36" y="301" class="lbl-sm dim">(re-lists the two ML-platform orgs via <tspan class="mono">gh</tspan>)</text>
+      <line x1="36" y1="316" x2="556" y2="316" class="rule-dash"></line>
+      <text x="36" y="342" class="lbl-sm"><tspan class="strong">web:</tspan> a directory under <tspan class="mono">charts/</tspan> in <tspan class="mono">platform-deploy</tspan> (pulled fresh)</text>
+    </g>
+    <line x1="296" y1="360" x2="296" y2="394" class="edge-accent" marker-end="url(#lsq-ns-aa)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="index.json gains the record">
+      <path d="M166 410 a130 14 0 0 1 260 0 v56 a130 14 0 0 1 -260 0 z" class="cyl"></path>
+      <ellipse cx="296" cy="410" rx="130" ry="14" class="cyl-top"></ellipse>
+      <text x="296" y="446" class="lbl-mono" text-anchor="middle">index.json</text>
+      <text x="296" y="467" class="lbl-sm dim" text-anchor="middle">gains the record</text>
+    </g>
+    <line x1="296" y1="480" x2="296" y2="514" class="edge-accent" marker-end="url(#lsq-ns-aa)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="next question: the shortlist offers it as an option">
+      <rect x="16" y="516" width="560" height="52" rx="10" class="pane"></rect>
+      <text x="296" y="548" class="lbl-sm" text-anchor="middle"><tspan class="strong">next question:</tspan> the shortlist offers it as an option</text>
+    </g>
+    <line x1="296" y1="568" x2="296" y2="602" class="edge-accent" marker-end="url(#lsq-ns-aa)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="Laya picks among options (held-out services: right 2,029 of 2,031)">
+      <rect x="16" y="604" width="560" height="64" rx="10" class="engine"></rect>
+      <text x="296" y="632" class="lbl-b" text-anchor="middle">Laya picks among options</text>
+      <text x="296" y="654" class="lbl-sm dim" text-anchor="middle">(held-out services: right 2,029 / 2,031)</text>
+    </g>
+    <line x1="296" y1="668" x2="296" y2="702" class="edge-accent" marker-end="url(#lsq-ns-aa)"></line>
+
+    <g class="emph" tabindex="0" role="group" aria-label="answer">
+      <rect x="196" y="704" width="200" height="46" rx="23" class="answer"></rect>
+      <text x="296" y="734" class="answer-txt" text-anchor="middle">answer</text>
+    </g>
+
+    <!-- note: what the per-answer refresh does not do -->
+    <line x1="576" y1="138" x2="654" y2="138" class="edge-dash"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="note: per-answer refresh updates known services only; it never discovers new ones">
+      <rect x="656" y="100" width="428" height="76" rx="10" class="note"></rect>
+      <text x="870" y="132" class="lbl-note" text-anchor="middle">per-answer refresh updates known services only;</text>
+      <text x="870" y="154" class="lbl-note" text-anchor="middle">it never discovers new ones</text>
+    </g>
+
+    <!-- side branch (a): missing nickname, alias, no retraining -->
+    <g class="emph" tabindex="0" role="group" aria-label="nickname appears in no repo">
+      <rect x="656" y="326" width="428" height="48" rx="10" class="branch"></rect>
+      <text x="870" y="355" class="lbl-sm" text-anchor="middle">nickname appears in no repo</text>
+    </g>
+    <line x1="870" y1="374" x2="870" y2="412" class="edge-dash" marker-end="url(#lsq-ns-ah)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="add it as an alias">
+      <rect x="656" y="414" width="428" height="48" rx="10" class="branch"></rect>
+      <text x="870" y="443" class="lbl-sm" text-anchor="middle">add it as an alias</text>
+    </g>
+    <line x1="656" y1="438" x2="430" y2="438" class="edge-dash" marker-end="url(#lsq-ns-ah)"></line>
+    <text x="543" y="428" class="lbl-xs" text-anchor="middle">no retraining</text>
+
+    <!-- side branch (b): schema.py change, the only retrain -->
+    <g class="emph" tabindex="0" role="group" aria-label="new attribute, category or reworded option in schema.py">
+      <rect x="656" y="504" width="428" height="64" rx="10" class="branch"></rect>
+      <text x="870" y="532" class="lbl-sm" text-anchor="middle">new attribute / category / reworded option</text>
+      <text x="870" y="554" class="lbl-sm" text-anchor="middle">in <tspan class="mono">schema.py</tspan></text>
+    </g>
+    <line x1="870" y1="568" x2="870" y2="602" class="edge-dash" marker-end="url(#lsq-ns-ah)"></line>
+    <g class="emph" tabindex="0" role="group" aria-label="datagen, finetune, evaluate: the only case that retrains">
+      <rect x="656" y="604" width="428" height="64" rx="10" class="branch"></rect>
+      <text x="870" y="632" class="lbl-mono" text-anchor="middle">datagen → finetune → evaluate</text>
+      <text x="870" y="654" class="lbl-note" text-anchor="middle">the only case that retrains</text>
+    </g>
+    <line x1="656" y1="636" x2="580" y2="636" class="edge-dash" marker-end="url(#lsq-ns-ah)"></line>
+  </svg>
+  <div class="diagram-caption">Adding a service is an index rebuild, not a training run.</div>
+</div>
+
+<p>Why no retraining is needed:</p>
+
+<ul>
+  <li><strong>Laya never learned a fixed list of services.</strong> For each question the shortlist pulls up to six candidates from <code class="inline">data/index.json</code>, and those candidates <em>are</em> the options Laya chooses from (the <code class="inline">service</code> block in example 1). A service that is in the index shows up as an option automatically.</li>
+  <li><strong>Answers come from the index, not the model</strong>, so the new service's ids, endpoints and repos appear the moment the index has them.</li>
+</ul>
+
+<p>What you <em>do</em> need is to let the index discover the new repo:</p>
+
+<pre class="codeblock">.venv/bin/python -m svcask.index_build --refresh      <span class="c"># ~15 s warm, or :rebuild inside the REPL</span></pre>
+
+<p><code class="inline">--refresh</code> re-lists the ML platform's two orgs through <code class="inline">gh</code> and pulls the web platform's deploy monorepo fresh. A new ML-platform service is picked up once its deploy repo has <code class="inline">.deploy-info.json</code> and <code class="inline">service.json</code>; a new web-platform service once it has a directory under <code class="inline">charts/</code> in the deploy monorepo. The automatic per-answer refresh only updates services already in the index; it never discovers new ones.</p>
+
+<p>You would retrain in two cases:</p>
+
+<ul>
+  <li><strong>The question taxonomy changes:</strong> adding, renaming or rewording an attribute or category in <code class="inline">svcask/schema.py</code>. Those option texts are exactly what Laya was trained on.</li>
+  <li><strong>You want a new kind of question answered.</strong> A new renderer in <code class="inline">answer.py</code> is not enough on its own; the model needs training examples that ask for it.</li>
+</ul>
+
+<p>And a nickname the matcher cannot find, say a product name that appears in no repo, is not a training problem either. Add it as an alias and it becomes findable without touching the model.</p>
+
+<p class="closing">What I like most is where it sits: the model only has to understand me, and the repos stay the source of truth. When a deploy repo changes, the answer changes with it, and nobody has to retrain anything.</p>
+
+</article>
+</div>

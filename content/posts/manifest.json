@@ -1,5 +1,17 @@
 [
   {
+    "slug": "asking-my-services-questions",
+    "title": "Asking My Services Questions: A Fine-Tuned Classifier Over a Repo-Built Fact Index",
+    "htmlTitle": "Asking my services questions: a fine-tuned classifier that <em style=\"color:#2f6f8f;font-style:italic;font-weight:400\">never makes up an answer.</em>",
+    "description": "A local assistant that answers questions like \"service id for spot-fix?\" or \"which services run in ap-tokyo?\" across about 200 internal services in a third of a second, without ever inventing a value. A non-generative classifier (Laya) decides what you are asking; a fact index mined from the service repos supplies the answer. Built with AI coding agents: the repo mining, the record format, generating honest training data, fine-tuning Laya from 10% to 95%, and the numbers.",
+    "date": "2026-10-01",
+    "readTime": "~16 min read",
+    "category": "Build",
+    "eyebrow": "Build · Fine-tuning · Internal Tooling",
+    "tags": ["Deep Learning & Maths"],
+    "status": "published"
+  },
+  {
     "slug": "from-neuron-to-dit",
     "title": "From a Single Neuron to DiT: How Image Model Architectures Evolved",
     "htmlTitle": "From a single neuron to DiT: <em style=\"color:#4a56b8;font-style:italic;font-weight:400\">how image models learned to see, then to draw.</em>",
