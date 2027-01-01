@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, Fraunces, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import Footer from "@/components/Footer";
 import "./globals.css";
+import "./site.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  axes: ["wdth"],
+  display: "swap",
+});
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-serif",
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -25,14 +27,23 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const description =
+  "Senior Computer Scientist at Adobe, working on distributed systems and AI model serving after six years on Photoshop. Also native apps, and writing about software.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://subhashjha.in"),
   title: {
-    template: "%s | Code & Coffee with Subhash",
-    default: "Code & Coffee with Subhash",
+    template: "%s | Subhash Jha",
+    default: "Subhash Jha, software engineer",
   },
-  description:
-    "Software Developer at Adobe building Photoshop. Writing about macOS tools, systems programming, and creative software.",
-  icons: { icon: "/images/profile.jpg" },
+  description,
+  openGraph: {
+    title: "Subhash Jha, software engineer",
+    description,
+    siteName: "Subhash Jha",
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image" },
   alternates: {
     types: {
       "application/rss+xml": "https://subhashjha.in/feed.xml",
@@ -44,7 +55,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -52,13 +68,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
-        <div className="site-wrapper">
-          {children}
-        </div>
-        <footer className="site-footer">
-          <p>© 2026 Subhash Jha</p>
-        </footer>
+      <body>
+        <div className="site-wrapper">{children}</div>
+        <Footer />
         <Analytics />
       </body>
     </html>

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ALBUMS, fetchAlbumMetadata, fetchAlbumCover } from "@/lib/lightroom";
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: "Photos",
   description: "Photo albums by Subhash Jha.",
 };
 
@@ -35,14 +35,11 @@ export default async function GalleryPage() {
     <>
       <Nav />
 
-      <div className="gallery-page">
-        <div className="gallery-header">
-          <div className="gallery-header-label">Gallery</div>
-          <h1 className="gallery-header-title">Photos</h1>
-          <p className="gallery-header-desc">
-            Moments captured through the lens.
-          </p>
-        </div>
+      <main className="shell page">
+        <header className="page-head">
+          <h1>Photos</h1>
+          <p>Moments captured through the lens.</p>
+        </header>
 
         <div className="gallery-grid">
           {albums.map((album) => (
@@ -67,7 +64,7 @@ export default async function GalleryPage() {
             </Link>
           ))}
         </div>
-      </div>
+      </main>
     </>
   );
 }

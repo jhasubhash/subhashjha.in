@@ -1,0 +1,71 @@
+[
+  {
+    "name": "OnePaper",
+    "tagline": "Beautiful notes for engineers.",
+    "description": "A block editor for code, math, papers and whiteboards. Scenes turn an architecture into a 3D diagram you can present like a film.",
+    "platforms": "Mac, iPad, iPhone",
+    "stack": "Swift 6, SwiftUI, CloudKit",
+    "url": "https://www.onesyntax.in/onepaper",
+    "image": "/images/apps/onepaper.jpg",
+    "install": "brew install --cask jhasubhash/tap/onepaper"
+  },
+  {
+    "name": "OneCast",
+    "tagline": "One keystroke for everything on your Mac.",
+    "description": "A native launcher, AI cockpit, docks with live widgets, a plain-English scheduler and a Swift plugin runtime. No Electron, no telemetry.",
+    "platforms": "Mac",
+    "stack": "Swift 6, SwiftUI, AppKit",
+    "url": "https://www.onesyntax.in/onecast",
+    "source": "https://github.com/jhasubhash/onecast",
+    "image": "/images/apps/onecast.jpg",
+    "install": "brew install --cask jhasubhash/tap/onecast"
+  },
+  {
+    "name": "OnePulse",
+    "tagline": "All of Apple Health, on every screen you own.",
+    "description": "Charts across years, blood tests read on your device, training load, and an MCP server so your AI agents can read it all. No cloud in between.",
+    "platforms": "Mac, iPad, iPhone, Apple Watch",
+    "stack": "Swift 6, SwiftUI, HealthKit",
+    "url": "https://www.onesyntax.in/onepulse",
+    "image": "/images/apps/onepulse.jpg",
+    "install": "brew install --cask jhasubhash/tap/onepulse"
+  },
+  {
+    "name": "OneGazette",
+    "tagline": "Every newsletter you read, in one paper.",
+    "description": "A calm, newspaper-style reader. Follow newsletters by feed or straight from your mail, and keep every issue offline with its images.",
+    "platforms": "Mac, iPad, iPhone",
+    "stack": "Swift 6, SwiftUI, CloudKit",
+    "url": "https://www.onesyntax.in/onegazette",
+    "image": "/images/apps/onegazette.jpg"
+  },
+  {
+    "name": "OnePrompt",
+    "tagline": "A terminal drawn like an ink painting.",
+    "description": "Text is written in by hand, ink bleeds into paper, and deleting a file cuts its name through with a sword. Underneath is a real terminal.",
+    "platforms": "Mac",
+    "stack": "Rust, wgpu",
+    "url": "https://www.onesyntax.in/oneprompt",
+    "source": "https://github.com/jhasubhash/oneprompt",
+    "image": "/images/apps/oneprompt.jpg",
+    "install": "brew install --cask jhasubhash/tap/oneprompt"
+  },
+  {
+    "name": "Links",
+    "tagline": "A native macOS bookmark manager.",
+    "description": "Fuzzy search, one-shortcut save from any browser, menu bar access and iCloud sync.",
+    "platforms": "Mac",
+    "stack": "Swift",
+    "url": "https://links.onesyntax.in/",
+    "draft": true
+  },
+  {
+    "name": "Collective",
+    "tagline": "AI-powered collaborative knowledge, offline first.",
+    "description": "Share documents, chat with AI and collaborate peer-to-peer, all without a server.",
+    "platforms": "Mac",
+    "stack": "Tauri, Rust",
+    "url": "https://collective.onesyntax.in/",
+    "draft": true
+  }
+]

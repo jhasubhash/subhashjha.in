@@ -44,17 +44,17 @@ Add a new entry to `content/posts/manifest.json`:
 {
   "slug": "your-post-slug",
   "title": "Post Title",
-  "description": "One or two sentence summary shown on the home page and in the RSS feed.",
+  "description": "One or two sentence summary shown on `/blog` and in the RSS feed.",
   "date": "YYYY-MM-DD",
   "readTime": "~X min read",
   "category": "Category Name",
   "tags": ["Tag Name"]
 }
 ```
-The manifest drives everything: home page listing, RSS feed, and post page rendering.
+The manifest drives everything: the writing corner on the home page (latest 5), the `/blog` index, the RSS feed, and post page rendering.
 
 #### Tags — always assign one (auto-classify if the user didn't say)
-Tags power the tag-filter chips on the home page (`src/app/page.tsx` reads `getAllTags()` and filters on `?tag=`). The tag vocabulary is a **fixed, closed set** — do not invent new tags. Pick the single best-fitting one. The chip display order is defined by `TAG_ORDER` in `src/lib/posts.ts`; keep this table in sync with it:
+Tags power the tag-filter chips on `/blog` (`src/app/blog/page.tsx` reads `getAllTags()` and filters on `?tag=`). The tag vocabulary is a **fixed, closed set** — do not invent new tags. Pick the single best-fitting one. The chip display order is defined by `TAG_ORDER` in `src/lib/posts.ts`; keep this table in sync with it:
 
 | Tag | Use for |
 |-----|---------|
@@ -113,6 +113,25 @@ git push git@github-personal:jhasubhash/subhashjha.in.git main
 
 ---
 
+## Listing an App
+
+The Apps corner on the home page (first 5) and the `/apps` page are driven by `content/apps.json`, in order. To add one, append an entry:
+```json
+{
+  "name": "AppName",
+  "tagline": "One short sentence.",
+  "description": "Two sentences at most, shown on /apps.",
+  "platforms": "Mac, iPhone",
+  "stack": "Swift 6, SwiftUI",
+  "url": "https://www.onesyntax.in/appname",
+  "source": "https://github.com/... (optional)",
+  "image": "/images/apps/appname.jpg (optional, 1381x861 JPEG)",
+  "install": "brew install ... (optional)",
+  "draft": true
+}
+```
+`"draft": true` hides an app. Remove it to publish.
+
 ## Creating a New App
 
 When the user asks to create an app or interactive demo, follow this structure:
@@ -149,9 +168,9 @@ Stage and commit the new `public/apps/{app-name}/` folder (plus any post HTML ch
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router), React 19, TypeScript
-- **Styling**: Tailwind v4 + custom CSS in `src/app/globals.css`
+- **Styling**: Tailwind v4 + custom CSS. `src/app/globals.css` holds the colour tokens and everything for blog posts; `src/app/site.css` holds the rest (nav, home, apps, writing index, about, footer). The palette comes from the portrait: crimson T-shirt, ink, cream, charcoal editor.
 - **Dark theme**: Toggle via `data-theme="dark"` on `<html>`. Persisted in `localStorage`, respects `prefers-color-scheme`. Toggle component: `src/components/ThemeToggle.tsx`. Dark overrides in `globals.css` under `[data-theme="dark"]` selectors.
-- **Fonts**: Playfair Display (serif headings) + DM Sans (body)
+- **Fonts**: Archivo (site, with its width axis for wide headings), Fraunces (post titles), Inter (post body, loaded in `src/app/blog/[slug]/layout.tsx`), JetBrains Mono (code)
 - **Comments**: Giscus (GitHub Discussions) — theme follows `document.documentElement.dataset.theme`
 - **Newsletter**: None currently — RSS feed at `/feed.xml` is ready for a future newsletter service
 - **RSS feed**: `/feed.xml` — dynamic Next.js route, auto-reflects manifest on every request
@@ -166,7 +185,13 @@ Stage and commit the new `public/apps/{app-name}/` folder (plus any post HTML ch
 | `content/posts/{slug}.html` | Post HTML content fragments |
 | `public/images/posts/` | Post images |
 | `src/lib/posts.ts` | Reads manifest and HTML files |
-| `src/app/page.tsx` | Home page with post listing and pagination (10/page) |
+| `src/app/page.tsx` | Home page: portrait filter lab, work, agents, apps corner, writing corner |
+| `src/app/blog/page.tsx` | All posts, with tag filter |
+| `src/app/apps/page.tsx` | All apps |
+| `content/apps.json` | Source of truth for the apps |
+| `src/lib/profile.ts` | Work history, patents, skills and social links (home + About) |
+| `src/components/FilterPortrait.tsx` | The live image filters on the home page portrait |
+| `src/lib/kernel.ts` | Parser/compiler for the filter expression language |
 | `src/app/blog/[slug]/page.tsx` | Individual post page |
 | `src/app/feed.xml/route.ts` | RSS feed route |
 | `src/components/ThemeToggle.tsx` | Dark/light theme toggle button |

@@ -60,14 +60,10 @@ export default async function BlogPost({ params }: Props) {
       <Nav />
 
       <div className="post-back">
-        <Link href="/">← All posts</Link>
+        <Link href="/blog">← All posts</Link>
         <div className="post-back-width">
           <WidthToggle />
         </div>
-      </div>
-
-      <div className="masthead">
-        Personal Blog &nbsp;·&nbsp; {post.category}
       </div>
 
       <div className="hero">

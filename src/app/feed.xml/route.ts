@@ -3,7 +3,7 @@ import { getAllPosts, getPostContent } from "@/lib/posts";
 const SITE_URL = "https://subhashjha.in";
 const SITE_TITLE = "Code & Coffee with Subhash";
 const SITE_DESCRIPTION =
-  "Software Developer at Adobe building Photoshop. Writing about macOS tools, systems programming, and creative software.";
+  "Subhash Jha writes about distributed systems, machine learning, C++, and working in software.";
 
 function escapeXml(str: string) {
   return str
